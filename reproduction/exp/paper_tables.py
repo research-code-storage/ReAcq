@@ -570,7 +570,7 @@ def table_ablation():
     _, b = ablation_values()
     bb = [max(round(r[1][j], 1) for r in b) for j in range(2)] + [max(round(r[2][j], 1) for r in b) for j in range(2)]
     lines = [r'\begin{table}[!htbp]', r'\centering',
-             r'\caption{Ablation of the adaptation (macro F1, \%, mean of the ViT and the MLP; bold: highest).}',
+             r'\caption{Ablation of the adaptation (macro F1, \%, mean of the ViT and the MLP; bold: highest). Andrews: liver whole cells and liver nuclei tasks.}',
              r'\label{tab:ablation}', r'\footnotesize', r'\setlength{\tabcolsep}{4pt}',
              r'\begin{tabularx}{\textwidth}{@{}Yrrrr@{}}', r'\toprule',
              r' & \multicolumn{2}{c}{Liver cohorts} & \multicolumn{2}{c}{PBMC and Andrews} \\',
