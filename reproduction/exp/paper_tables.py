@@ -303,13 +303,15 @@ def tableS_cohort():
     nice = {'AdultT0': 'Adult, before perfusion', 'AdultT1': 'Adult, after perfusion', 'Child': 'Pediatric',
             'AndrewsCell': 'Andrews whole cells', 'AndrewsNucleus': 'Andrews nuclei', 'DropSeq': 'Drop-seq',
             'SeqWell': 'Seq-Well', 'CELSeq2': 'CEL-Seq2', 'SmartSeq2': 'Smart-seq2', **STUDY}
-    lines = [r'{\footnotesize\setlength{\tabcolsep}{2pt}', r'\begin{longtable}{lccccc|ccccc}',
+    lines = [r'{\footnotesize\setlength{\tabcolsep}{2pt}', r'\begin{longtable}{lcccccccccc}',
              r'\caption{Macro F1 (\%) for every query. Std.: standard training.}\label{tab:S-cohort}\\',
              r'\toprule',
-             r' & \multicolumn{5}{c|}{Observed depth} & \multicolumn{5}{c}{One-eighth depth} \\',
+             r' & \multicolumn{5}{c}{Observed depth} & \multicolumn{5}{c}{One-eighth depth} \\',
+             r'\cmidrule(lr){2-6}\cmidrule(lr){7-11}',
              r'Query & Std. & ReAcq & SingleR & CellTypist & scNym & Std. & ReAcq & SingleR & CellTypist & scNym \\', r'\midrule',
              r'\endfirsthead', r'\toprule',
-             r' & \multicolumn{5}{c|}{Observed depth} & \multicolumn{5}{c}{One-eighth depth} \\',
+             r' & \multicolumn{5}{c}{Observed depth} & \multicolumn{5}{c}{One-eighth depth} \\',
+             r'\cmidrule(lr){2-6}\cmidrule(lr){7-11}',
              r'Query & Std. & ReAcq & SingleR & CellTypist & scNym & Std. & ReAcq & SingleR & CellTypist & scNym \\', r'\midrule',
              r'\endhead']
     for t, tname in TASKS:
