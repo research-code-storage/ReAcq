@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\caption{Cell type proportion error per donor in the lung.}
+\label{tab:S-donors}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Standard training (\%)} & \multicolumn{2}{c}{ReAcq (\%)} & \multicolumn{2}{c}{Donors with lower error (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Model type & Obs. & 1/8 & Obs. & 1/8 & Obs. & 1/8 \\
+\midrule
+ViT & 4.3 & 5.5 & 3.4 & 4.1 & 79 & 85 \\
+CNN & 4.5 & 6.1 & 4.0 & 4.2 & 85 & 92 \\
+Gene-set transformer & 4.9 & 5.9 & 4.2 & 4.4 & 72 & 82 \\
+MLP & 4.2 & 4.7 & 3.5 & 4.0 & 74 & 82 \\
+Logistic regression & 4.0 & 4.4 & 3.3 & 4.0 & 72 & 74 \\
+\bottomrule
+\end{tabular}
+\end{table}

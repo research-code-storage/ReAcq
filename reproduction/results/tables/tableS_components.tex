@@ -1,0 +1,52 @@
+\begin{table}[H]
+\centering
+\caption{Components of ReAcq-Match on the liver cohorts (macro F1, \%).}
+\label{tab:S-components}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.4cm}cccccccc}
+\toprule
+ & \multicolumn{4}{c}{ViT} & \multicolumn{4}{c}{CNN} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Variant & Obs. & 1/4 & 1/8 & 1,000 & Obs. & 1/4 & 1/8 & 1,000 \\
+\midrule
+1. Standard training (no adaptation) & 74.1 & 67.1 & 60.9 & 71.5 & 66.9 & 60.3 & 54.0 & 62.5 \\
+2. ReAcq-Rand (no adaptation) & 77.1 & 73.7 & 69.7 & 74.2 & 72.0 & 67.8 & 63.6 & 67.8 \\
+3. Standard training + ReAcq-Match & 80.0 & 75.8 & 72.8 & 78.8 & 75.5 & 72.6 & 68.8 & 74.3 \\
+4. ReAcq-Rand + adaptation, ReAcq-Rand range & 77.4 & 75.9 & 73.8 & 77.2 & 73.3 & 69.4 & 66.8 & 69.6 \\
+5. No query term (300 steps) & 78.2 & 73.5 & 68.9 & 74.4 & 72.8 & 67.3 & 63.5 & 68.8 \\
+6. Self-training, no re-acquisition & 76.8 & 73.5 & 70.7 & 75.9 & -- & -- & -- & -- \\
+7. Estimated depth only & 78.4 & 75.3 & 72.5 & 77.5 & -- & -- & -- & -- \\
+8. Estimated depth and gene capture & 78.0 & 76.6 & 74.2 & 77.6 & -- & -- & -- & -- \\
+9. ReAcq (ReAcq-Rand + ReAcq-Match) & 79.1 & 77.5 & 74.7 & 79.3 & 74.7 & 71.0 & 68.8 & 71.6 \\
+10. Random gene dropout & 78.3 & 76.4 & 73.6 & 77.7 & 76.8 & 73.0 & 67.9 & 73.7 \\
+\midrule
+ & \multicolumn{4}{c}{Gene-set transformer} & \multicolumn{4}{c}{MLP} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Variant & Obs. & 1/4 & 1/8 & 1,000 & Obs. & 1/4 & 1/8 & 1,000 \\
+\midrule
+1. Standard training (no adaptation) & 76.5 & 70.2 & 63.6 & 74.1 & 77.3 & 73.3 & 69.3 & 76.3 \\
+2. ReAcq-Rand (no adaptation) & 77.7 & 74.5 & 70.7 & 77.0 & 77.1 & 74.8 & 72.0 & 76.9 \\
+3. Standard training + ReAcq-Match & 80.0 & 76.6 & 73.4 & 78.6 & 81.0 & 79.0 & 76.9 & 80.4 \\
+4. ReAcq-Rand + adaptation, ReAcq-Rand range & 79.4 & 77.2 & 74.4 & 78.8 & 77.8 & 77.1 & 75.3 & 78.0 \\
+5. No query term (300 steps) & 78.8 & 74.0 & 69.8 & 76.8 & 79.7 & 76.6 & 73.3 & 78.5 \\
+6. Self-training, no re-acquisition & -- & -- & -- & -- & 77.2 & 74.5 & 72.3 & 76.8 \\
+7. Estimated depth only & -- & -- & -- & -- & 77.3 & 76.3 & 74.6 & 77.7 \\
+8. Estimated depth and gene capture & -- & -- & -- & -- & 79.2 & 77.9 & 76.2 & 79.2 \\
+9. ReAcq (ReAcq-Rand + ReAcq-Match) & 80.3 & 77.0 & 74.3 & 78.8 & 80.9 & 78.8 & 76.7 & 80.2 \\
+10. Random gene dropout & 79.4 & 76.3 & 72.2 & 78.5 & 79.2 & 76.7 & 73.9 & 78.4 \\
+\midrule
+ & \multicolumn{5}{c}{Mean of the four non-linear models} & & & \\
+\cmidrule(lr){2-6}
+Variant & Obs. & 1/4 & 1/8 & 1,000 & Mean & & & \\
+\midrule
+1. Standard training (no adaptation) & 73.7 & 67.7 & 61.9 & 71.1 & 68.6 & & & \\
+2. ReAcq-Rand (no adaptation) & 76.0 & 72.7 & 69.0 & 74.0 & 72.9 & & & \\
+3. Standard training + ReAcq-Match & 79.1 & 76.0 & 72.9 & 78.0 & 76.5 & & & \\
+4. ReAcq-Rand + adaptation, ReAcq-Rand range & 77.0 & 74.9 & 72.6 & 75.9 & 75.1 & & & \\
+5. No query term (300 steps) & 77.4 & 72.8 & 68.9 & 74.6 & 73.4 & & & \\
+9. ReAcq (ReAcq-Rand + ReAcq-Match) & 78.8 & 76.1 & 73.6 & 77.5 & 76.5 & & & \\
+10. Random gene dropout & 78.4 & 75.6 & 71.9 & 77.1 & 75.7 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}

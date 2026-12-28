@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering
+\caption{Four metrics (\%) on the lung task.}
+\label{tab:S-lung}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{p{1.7cm}p{1.9cm}lcccccccc}
+\toprule
+ & & & \multicolumn{2}{c}{Overall accuracy} & \multicolumn{2}{c}{Macro precision} & \multicolumn{2}{c}{Macro recall} & \multicolumn{2}{c}{Macro F1} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Reference & Queries & Method & Obs. & 1/8 & Obs. & 1/8 & Obs. & 1/8 & Obs. & 1/8 \\
+\midrule
+\multirow{7}{1.7cm}{\raggedright Other ten HLCA studies} & \multirow{7}{1.9cm}{\raggedright Held-out study (five in turn)} & SingleR & 93.5 & 91.5 & 74.7 & 66.1 & 77.8 & 75.2 & 74.5 & 67.3 \\
+ &  & CellTypist & 95.2 & 90.4 & 77.0 & 66.9 & 80.3 & 74.4 & 77.5 & 67.7 \\
+ &  & scNym & 95.4 & 91.4 & \textbf{80.1} & \textbf{77.1} & \textbf{84.9} & 76.7 & \textbf{81.1} & 74.7 \\
+ &  & Standard training & 95.4 & 92.4 & 79.1 & 68.9 & 80.6 & 77.4 & 79.0 & 70.6 \\
+ &  & Random gene dropout & 95.4 & 93.3 & 78.8 & 69.9 & 80.2 & 77.9 & 78.6 & 71.4 \\
+ &  & ReAcq-Rand & 95.4 & 93.6 & 79.1 & 71.5 & 80.4 & 78.1 & 78.7 & 72.7 \\
+ &  & ReAcq & \textbf{95.8} & \textbf{94.5} & 79.5 & 75.6 & 81.3 & \textbf{79.2} & 79.6 & \textbf{76.3} \\
+\bottomrule
+\end{tabular}
+\end{table}

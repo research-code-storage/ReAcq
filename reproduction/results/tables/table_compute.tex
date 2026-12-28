@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\caption{Computational cost on one NVIDIA GeForce RTX 4070 Ti GPU.}
+\label{tab:compute}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Training (s)} & \multicolumn{2}{c}{ReAcq-Match (s)} & Memory \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model type & Standard & ReAcq-Rand & 10,000 cells & 50,000 cells & (GiB) \\
+\midrule
+ViT & 3.9 & 15.0 & 6.7 & 8.0 & 1.8 \\
+CNN & 33.2 & 136.9 & 63.2 & 72.1 & 4.6 \\
+Gene-set transformer & 104.3 & 208.9 & 110.0 & 132.5 & 6.6 \\
+MLP & 0.4 & 0.7 & 1.1 & 1.5 & 0.3 \\
+Logistic regression & 0.3 & 0.5 & 0.8 & 1.2 & 0.3 \\
+\bottomrule
+\end{tabular}
+\end{table}

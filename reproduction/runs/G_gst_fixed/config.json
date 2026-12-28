@@ -1,0 +1,11 @@
+{
+ "model": "gst",
+ "gst_width": 64,
+ "pretrain": "none",
+ "arm": "fixed",
+ "steps": 1500,
+ "batch": 96,
+ "lr": 0.00045,
+ "wd": 0.015,
+ "gene_mask": 0.15
+}

@@ -1,0 +1,24 @@
+{
+ "model": "image",
+ "width": 192,
+ "blocks": 2,
+ "heads": 3,
+ "pretrain": "mae",
+ "pre_steps": 300,
+ "pre_lr": 0.001,
+ "arm": "D",
+ "steps": 1500,
+ "batch": 96,
+ "lr": 0.00045,
+ "wd": 0.015,
+ "gene_mask": 0.15,
+ "lam": 0.5,
+ "acq_mode": "genedrop",
+ "retention": [
+  1,
+  0.5,
+  0.25,
+  0.125
+ ],
+ "tissue": "pancreas"
+}

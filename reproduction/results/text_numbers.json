@@ -1,0 +1,1458 @@
+{
+ "fig3a_liver_standard_change_obs_to_1_8": {
+  "value": {
+   "vit": -13.2,
+   "cnn": -12.9,
+   "gst": -13.0,
+   "mlp": -8.0,
+   "linear": -6.0
+  },
+  "where": "Section 3.2, Fig. 3A"
+ },
+ "fig3b_queries_triggering_preset_criteria": {
+  "value": {
+   "obs": "7/15",
+   "1/8": "11/15"
+  },
+  "datasets": {
+   "obs": [
+    "Watson",
+    "AdultT0",
+    "AdultT1",
+    "Child",
+    "AndrewsNucleus",
+    "CELSeq2",
+    "SmartSeq2"
+   ],
+   "1/8": [
+    "Watson",
+    "Guilliams",
+    "AdultT0",
+    "AdultT1",
+    "Child",
+    "AndrewsCell",
+    "AndrewsNucleus",
+    "DropSeq",
+    "inDrops",
+    "SeqWell",
+    "SmartSeq2"
+   ]
+  },
+  "where": "Section 3.2, Fig. 3B"
+ },
+ "fig3b_capture_sd_above_prior": {
+  "value": {
+   "Watson": 0.71,
+   "AdultT0": 0.72,
+   "AdultT1": 0.68,
+   "Child": 0.68,
+   "AndrewsNucleus": 0.79,
+   "CELSeq2": 0.52,
+   "SmartSeq2": 0.79
+  },
+  "where": "Section 3.2 (number of queries), Fig. 3B, Table S2"
+ },
+ "fig3b_ambient_percent": {
+  "value": {
+   "Child": 1.89,
+   "AndrewsCell": 1.09,
+   "AndrewsNucleus": 0.02,
+   "inDrops": 1.0,
+   "SeqWell": 0.33,
+   "CELSeq2": 2.62
+  },
+  "criterion_percent": {
+   "liver": 1.86,
+   "pbmc": 1.69
+  },
+  "where": "Section 3.6 (pediatric cohort), Fig. 3B, Supplementary S3, Table S2"
+ },
+ "fig3b_depth_range_molecule_data": {
+  "value": [
+   0.25,
+   2.24
+  ],
+  "min_dataset": "inDrops",
+  "where": "Supplementary S3, Table S2 (library size ratio)"
+ },
+ "module1_beats_standard_nonlinear_1_8": {
+  "value": "23/24",
+  "where": "Supplementary S6"
+ },
+ "ablation_estimated_minus_range": {
+  "value": {
+   "vit": [
+    1.6,
+    1.6,
+    0.9,
+    2.1
+   ],
+   "cnn": [
+    1.4,
+    1.6,
+    1.9,
+    2.1
+   ],
+   "gst": [
+    1.0,
+    -0.2,
+    -0.2,
+    -0.0
+   ],
+   "mlp": [
+    3.2,
+    1.7,
+    1.4,
+    2.2
+   ]
+  },
+  "n_positive": "13/16",
+  "where": "Supplementary S11 (estimated parameters versus ReAcq-Rand range, four depths)"
+ },
+ "ablation_self_training_vs_full": {
+  "value": {
+   "vit": {
+    "self_training": [
+     76.8,
+     73.5,
+     70.7,
+     75.9
+    ],
+    "full": [
+     79.1,
+     77.5,
+     74.7,
+     79.3
+    ],
+    "max_change_vs_module1": 1.67,
+    "below_full_every_view": true
+   },
+   "mlp": {
+    "self_training": [
+     77.2,
+     74.5,
+     72.3,
+     76.8
+    ],
+    "full": [
+     80.9,
+     78.8,
+     76.7,
+     80.2
+    ],
+    "max_change_vs_module1": 0.31,
+    "below_full_every_view": true
+   }
+  },
+  "where": "Section 3.6"
+ },
+ "liver_reacq_above_dropout": {
+  "value": "13/16",
+  "where": "Supplementary S11 (four non-linear models x four depths)"
+ },
+ "plain_base_module2_beats_standard_every_view": {
+  "value": {
+   "vit": true,
+   "cnn": true,
+   "gst": true,
+   "mlp": true,
+   "linear": true
+  },
+  "where": "Section 3.6"
+ },
+ "task_gain_1_8": {
+  "value": {
+   "liver": 9.5,
+   "pancreas": 3.8,
+   "pbmc": 14.3,
+   "cells": 9.2,
+   "nuclei": 19.7,
+   "lung": 5.7
+  },
+  "largest": "nuclei",
+  "where": "Abstract (liver nuclei), Highlights, Section 3.3 (five-model mean, ReAcq minus standard training at one-eighth depth)"
+ },
+ "lung_1_8_standard_to_full": {
+  "value": {
+   "vit": [
+    71.6,
+    77.2
+   ],
+   "cnn": [
+    69.4,
+    76.4
+   ],
+   "gst": [
+    69.2,
+    75.4
+   ],
+   "mlp": [
+    71.1,
+    76.4
+   ],
+   "linear": [
+    71.6,
+    75.9
+   ],
+   "mean5": [
+    70.6,
+    76.3
+   ]
+  },
+  "where": "Section 3.4 (range over the models), Tables 3, S6 and S7"
+ },
+ "lung_tools_1_8": {
+  "value": {
+   "singler": 67.3,
+   "celltypist": 67.7,
+   "scnym": 74.7
+  },
+  "where": "Section 3.4, Table S6"
+ },
+ "lung_full_minus_dropout_1_8": {
+  "value": [
+   3.7,
+   6.1
+  ],
+  "where": "Section 3.4"
+ },
+ "lung_donors_share_lower_range": {
+  "value": {
+   "obs": [
+    71.8,
+    84.6
+   ],
+   "1/8": [
+    74.4,
+    92.3
+   ]
+  },
+  "where": "Supplementary S9 (% of the 39 donors)"
+ },
+ "lung_donors_with_lower_error_1_8": {
+  "value": {
+   "vit": {
+    "n": 33,
+    "share": 84.6
+   },
+   "cnn": {
+    "n": 36,
+    "share": 92.3
+   },
+   "gst": {
+    "n": 32,
+    "share": 82.1
+   },
+   "mlp": {
+    "n": 32,
+    "share": 82.1
+   },
+   "linear": {
+    "n": 29,
+    "share": 74.4
+   }
+  },
+  "donors": 39,
+  "where": "Section 3.4, Fig. 5B, Table S10"
+ },
+ "lung_donor_mean_error_lower": {
+  "value": {
+   "obs": {
+    "vit": true,
+    "cnn": true,
+    "gst": true,
+    "mlp": true,
+    "linear": true
+   },
+   "1/8": {
+    "vit": true,
+    "cnn": true,
+    "gst": true,
+    "mlp": true,
+    "linear": true
+   }
+  },
+  "where": "Supplementary S9, Table S10"
+ },
+ "full_beats_standard": {
+  "value": {
+   "obs": "29/30",
+   "1/4": "29/30",
+   "1/8": "29/30",
+   "1k": "30/30"
+  },
+  "where": "Section 3.3, Fig. 4, Supplementary S6 (sum over the depths)"
+ },
+ "full_beats_dropout": {
+  "value": {
+   "obs": "21/30",
+   "1/4": "26/30",
+   "1/8": "26/30",
+   "1k": "23/30"
+  },
+  "where": "Supplementary S6 (sum over the depths)"
+ },
+ "full_beats_singler": {
+  "value": "108/120",
+  "per_view": {
+   "obs": "25/30",
+   "1/4": "25/30",
+   "1/8": "28/30",
+   "1k": "30/30"
+  },
+  "where": "Supplementary S6"
+ },
+ "full_beats_celltypist": {
+  "value": "119/120",
+  "per_view": {
+   "obs": "29/30",
+   "1/4": "30/30",
+   "1/8": "30/30",
+   "1k": "30/30"
+  },
+  "where": "Supplementary S6"
+ },
+ "full_beats_scnym": {
+  "value": "109/120",
+  "per_view": {
+   "obs": "22/30",
+   "1/4": "28/30",
+   "1/8": "30/30",
+   "1k": "29/30"
+  },
+  "where": "Supplementary S6"
+ },
+ "lung_loss_and_gain_1_8": {
+  "value": {
+   "Krasnow_2020": {
+    "loss": 2.9,
+    "gain": 1.4
+   },
+   "Seibold_2020": {
+    "loss": -0.8,
+    "gain": 0.1
+   },
+   "Lafyatis_Rojas_2019": {
+    "loss": 13.5,
+    "gain": 6.8
+   },
+   "Teichmann_Meyer_2019": {
+    "loss": 6.7,
+    "gain": 2.4
+   },
+   "Barbry_Leroy_2020": {
+    "loss": 19.9,
+    "gain": 17.9
+   }
+  },
+  "where": "Section 3.4, Supplementary S7 (five-model means: loss = standard training, observed minus one-eighth depth; gain = ReAcq minus standard training at one-eighth depth)"
+ },
+ "semisynthetic_recovery": {
+  "value": {
+   "capture_r": [
+    0.61,
+    0.78
+   ],
+   "capture_slope": [
+    0.45,
+    0.55
+   ],
+   "ambient_est_percent": {
+    "0.0": [
+     0.0,
+     0.2
+    ],
+    "0.02": [
+     1.3,
+     1.5
+    ],
+    "0.05": [
+     3.4,
+     3.9
+    ]
+   }
+  },
+  "where": "Section 3.2, Supplementary S4, Table S3"
+ },
+ "lung_seibold": {
+  "value": {
+   "types": 12,
+   "types_below_10_cells": 8,
+   "largest_type_share_percent": 85.4,
+   "macro_f1_max_any_method": 44.8
+  },
+  "where": "Supplementary S7"
+ },
+ "liver_module1_start_higher_views": {
+  "value": {
+   "vit": [
+    "1/4",
+    "1/8",
+    "1k"
+   ],
+   "cnn": [],
+   "gst": [
+    "obs",
+    "1/4",
+    "1/8",
+    "1k"
+   ],
+   "mlp": []
+  },
+  "where": "Supplementary S11 (CNN, MLP: none)"
+ },
+ "real_full_vs_self_training": {
+  "value": "12/12",
+  "where": "Section 3.6, Supplementary S12 (ReAcq higher than self-training)"
+ },
+ "real_self_training_vs_module1": {
+  "value": {
+   "pbmc": {
+    "mlp": [
+     -1.3,
+     -3.6
+    ],
+    "vit": [
+     -1.6,
+     -4.3
+    ]
+   },
+   "cells": {
+    "mlp": [
+     -0.1,
+     -1.5
+    ],
+    "vit": [
+     -1.2,
+     0.4
+    ]
+   },
+   "nuclei": {
+    "mlp": [
+     -0.1,
+     -0.8
+    ],
+    "vit": [
+     1.3,
+     12.5
+    ]
+   }
+  },
+  "lower": "9/12",
+  "largest_gain": 12.5,
+  "where": "Section 3.6, Supplementary S12 (self-training minus the ReAcq-Rand model it starts from, macro F1; observed and one-eighth depth)"
+ },
+ "module2_components": {
+  "value": {
+   "depth_only": "14/16",
+   "depth_capture": "14/16",
+   "capture_over_depth_only": "11/16"
+  },
+  "where": "Supplementary S12 (full method higher than the variant; liver, PBMC, Andrews cells and nuclei; MLP, ViT; observed and one-eighth depth)"
+ },
+ "bootstrap_ci": {
+  "value": {
+   "standard": {
+    "above_0": 12,
+    "largest_other_difference": 0.0,
+    "n": 12
+   },
+   "dropout": {
+    "above_0": 10,
+    "largest_other_difference": 0.6,
+    "n": 12
+   },
+   "scnym": {
+    "above_0": 10,
+    "largest_other_difference": 1.5,
+    "n": 12
+   },
+   "singler": {
+    "above_0": 10,
+    "largest_other_difference": 1.9,
+    "n": 12
+   },
+   "celltypist": {
+    "above_0": 12,
+    "largest_other_difference": 0.0,
+    "n": 12
+   }
+  },
+  "where": "Section 3.3, Supplementary S8, Table S9 (task x depth intervals of ReAcq minus method entirely above 0; largest absolute difference, in percentage points, among the others)"
+ },
+ "scnym_check": {
+  "value": {
+   "Child/obs": {
+    "no_new_identity": 82.7,
+    "new_identity_discovery": 70.7,
+    "reacq_mlp": 88.1
+   },
+   "Child/1/8": {
+    "no_new_identity": 16.4,
+    "new_identity_discovery": 37.3,
+    "reacq_mlp": 75.0
+   },
+   "AndrewsNucleus/obs": {
+    "no_new_identity": 84.8,
+    "new_identity_discovery": 81.9,
+    "reacq_mlp": 87.3
+   },
+   "AndrewsNucleus/1/8": {
+    "no_new_identity": 17.2,
+    "new_identity_discovery": 46.0,
+    "reacq_mlp": 83.4
+   }
+  },
+  "higher_configuration": {
+   "Child/obs": "no_new_identity",
+   "Child/1/8": "new_identity_discovery",
+   "AndrewsNucleus/obs": "no_new_identity",
+   "AndrewsNucleus/1/8": "new_identity_discovery"
+  },
+  "reacq_minus_higher_configuration_min": {
+   "obs": 2.5,
+   "1/8": 37.4
+  },
+  "where": "Supplementary S2 (macro F1, seed 17; query/depth)"
+ },
+ "real_start_by_model": {
+  "value": {
+   "mlp": {
+    "pbmc": [
+     -0.1,
+     -0.3
+    ],
+    "cells": [
+     -0.3,
+     -0.1
+    ],
+    "nuclei": [
+     -0.1,
+     -0.8
+    ]
+   },
+   "vit": {
+    "pbmc": [
+     -0.3,
+     0.0
+    ],
+    "cells": [
+     1.6,
+     3.1
+    ],
+    "nuclei": [
+     1.2,
+     5.5
+    ]
+   }
+  },
+  "where": "Section 3.6 (ViT, liver nuclei), Supplementary S12 (ReAcq-Rand start minus standard start, macro F1)"
+ },
+ "compute_module2_seconds_per_10k": {
+  "value": {
+   "vit": 6.7,
+   "cnn": 63.2,
+   "gst": 110.0,
+   "mlp": 1.1,
+   "linear": 0.8
+  },
+  "where": "Highlights (under 2 min), Section 3.7, Conclusions, Table 5"
+ },
+ "compute_module2_50k_over_10k": {
+  "value": [
+   1.1,
+   1.5
+  ],
+  "where": "Section 3.7"
+ },
+ "compute_reacq_rand_training_minutes_max": {
+  "value": 3.5,
+  "where": "Section 3.7"
+ },
+ "compute_peak_memory_gib_max": {
+  "value": 6.59,
+  "where": "Section 3.7"
+ },
+ "S13_linear_analysis": {
+  "value": {
+   "spearman_change_vs_F": 0.55,
+   "spearman_change_vs_weight_ratio": -0.4,
+   "penalty_exact": [
+    22.5,
+    4.1
+   ]
+  },
+  "where": "Supplementary S13"
+ },
+ "S13_reacq_rand_minus_standard_linear": {
+  "value": {
+   "liver": [
+    -3.5,
+    -4.4,
+    -4.7,
+    -4.0
+   ],
+   "pancreas": [
+    0.8,
+    0.6,
+    0.1,
+    0.1
+   ],
+   "pbmc": [
+    0.5,
+    1.3,
+    1.8,
+    0.4
+   ],
+   "cells": [
+    -3.8,
+    -5.6,
+    -4.1,
+    -5.3
+   ],
+   "nuclei": [
+    -11.9,
+    -15.5,
+    -17.4,
+    -15.0
+   ],
+   "lung": [
+    -0.3,
+    1.0,
+    1.7,
+    0.0
+   ]
+  },
+  "three_liver_tasks": [
+   -3.5,
+   -17.4
+  ],
+  "other_three_tasks": [
+   -0.3,
+   1.8
+  ],
+  "where": "Supplementary S13, Table S7 (macro F1, percentage points; every depth)"
+ },
+ "S13_lambda_sweep": {
+  "value": {
+   "linear_decreasing_every_view": true,
+   "mlp_obs_range": [
+    77.1,
+    77.3
+   ],
+   "mlp_1_8_increasing": true
+  },
+  "where": "Supplementary S13, Table S14"
+ },
+ "S11_no_query_above_module1_views": {
+  "value": {
+   "vit": [
+    "obs",
+    "1k"
+   ],
+   "cnn": [
+    "obs",
+    "1k"
+   ],
+   "gst": [
+    "obs"
+   ],
+   "mlp": [
+    "obs",
+    "1/4",
+    "1/8",
+    "1k"
+   ]
+  },
+  "where": "Section 3.6, Supplementary S11"
+ },
+ "pediatric_gain_from_ambient_rna": {
+  "value": [
+   4.0,
+   14.5
+  ],
+  "where": "Section 3.6, Supplementary S11 (pediatric cohort: ReAcq minus estimated depth and gene capture; ViT and MLP, four depths)"
+ },
+ "table3_macro_f1": {
+  "value": {
+   "obs": {
+    "liver": {
+     "singler": 72.1,
+     "celltypist": 73.3,
+     "scnym": 77.0,
+     "plain": 74.4,
+     "drop": 78.4,
+     "full": 79.1
+    },
+    "pancreas": {
+     "singler": 96.4,
+     "celltypist": 93.8,
+     "scnym": 94.2,
+     "plain": 93.1,
+     "drop": 93.6,
+     "full": 94.5
+    },
+    "pbmc": {
+     "singler": 78.4,
+     "celltypist": 76.1,
+     "scnym": 78.3,
+     "plain": 79.0,
+     "drop": 81.9,
+     "full": 81.4
+    },
+    "cells": {
+     "singler": 62.2,
+     "celltypist": 68.0,
+     "scnym": 72.6,
+     "plain": 69.5,
+     "drop": 75.0,
+     "full": 77.5
+    },
+    "nuclei": {
+     "singler": 58.4,
+     "celltypist": 75.1,
+     "scnym": 76.3,
+     "plain": 79.2,
+     "drop": 88.0,
+     "full": 87.3
+    },
+    "lung": {
+     "singler": 74.5,
+     "celltypist": 77.5,
+     "scnym": 81.1,
+     "plain": 79.0,
+     "drop": 78.6,
+     "full": 79.6
+    }
+   },
+   "1/8": {
+    "liver": {
+     "singler": 64.1,
+     "celltypist": 60.1,
+     "scnym": 53.6,
+     "plain": 63.8,
+     "drop": 71.9,
+     "full": 73.3
+    },
+    "pancreas": {
+     "singler": 94.1,
+     "celltypist": 87.4,
+     "scnym": 91.0,
+     "plain": 90.4,
+     "drop": 92.2,
+     "full": 94.2
+    },
+    "pbmc": {
+     "singler": 64.2,
+     "celltypist": 54.9,
+     "scnym": 49.0,
+     "plain": 58.1,
+     "drop": 67.3,
+     "full": 72.4
+    },
+    "cells": {
+     "singler": 53.8,
+     "celltypist": 51.8,
+     "scnym": 42.6,
+     "plain": 55.9,
+     "drop": 62.5,
+     "full": 65.1
+    },
+    "nuclei": {
+     "singler": 51.0,
+     "celltypist": 47.0,
+     "scnym": 28.5,
+     "plain": 57.8,
+     "drop": 73.4,
+     "full": 77.5
+    },
+    "lung": {
+     "singler": 67.3,
+     "celltypist": 67.7,
+     "scnym": 74.7,
+     "plain": 70.6,
+     "drop": 71.4,
+     "full": 76.3
+    }
+   }
+  },
+  "six_task_mean": {
+   "obs": {
+    "singler": 73.7,
+    "celltypist": 77.3,
+    "scnym": 79.9,
+    "plain": 79.0,
+    "drop": 82.6,
+    "full": 83.2
+   },
+   "1/8": {
+    "singler": 65.8,
+    "celltypist": 61.5,
+    "scnym": 56.6,
+    "plain": 66.1,
+    "drop": 73.1,
+    "full": 76.5
+   }
+  },
+  "gain_over_standard": {
+   "obs": {
+    "liver": 4.7,
+    "pancreas": 1.4,
+    "pbmc": 2.4,
+    "cells": 8.0,
+    "nuclei": 8.2,
+    "lung": 0.6
+   },
+   "1/8": {
+    "liver": 9.5,
+    "pancreas": 3.8,
+    "pbmc": 14.3,
+    "cells": 9.2,
+    "nuclei": 19.7,
+    "lung": 5.7
+   }
+  },
+  "gain_range": {
+   "obs": [
+    0.6,
+    8.2
+   ],
+   "1/8": [
+    3.8,
+    19.7
+   ]
+  },
+  "six_task_mean_gain": {
+   "obs": 4.2,
+   "1/8": 10.4
+  },
+  "best_per_task": {
+   "obs": {
+    "liver": [
+     "full"
+    ],
+    "pancreas": [
+     "singler"
+    ],
+    "pbmc": [
+     "drop"
+    ],
+    "cells": [
+     "full"
+    ],
+    "nuclei": [
+     "drop"
+    ],
+    "lung": [
+     "scnym"
+    ]
+   },
+   "1/8": {
+    "liver": [
+     "full"
+    ],
+    "pancreas": [
+     "full"
+    ],
+    "pbmc": [
+     "full"
+    ],
+    "cells": [
+     "full"
+    ],
+    "nuclei": [
+     "full"
+    ],
+    "lung": [
+     "full"
+    ]
+   }
+  },
+  "where": "Section 3.3, Discussion, Table 3 (macro F1, %)"
+ },
+ "mlp_gain_over_standard": {
+  "value": {
+   "obs": [
+    0.4,
+    9.8
+   ],
+   "1/4": [
+    1.3,
+    8.4
+   ],
+   "1/8": [
+    1.8,
+    12.8
+   ],
+   "1k": [
+    0.6,
+    10.2
+   ]
+  },
+  "positive": "24/24",
+  "strongest_non_linear_at_every_depth": true,
+  "where": "Section 3.3 (macro F1 of the MLP over the six tasks, smallest and largest gain per depth, printed in Fig. 4; its rank among the non-linear models under standard training)"
+ },
+ "mean_gain_1_8_by_selection": {
+  "value": {
+   "four_tasks_not_used": 12.2,
+   "two_tasks_used": 6.7
+  },
+  "where": "Discussion (macro F1 at one-eighth depth, ReAcq minus standard training, percentage points)"
+ },
+ "ahead_of_reacq_observed_depth": {
+  "value": {
+   "pancreas": {
+    "singler": 1.9
+   },
+   "pbmc": {
+    "drop": 0.5
+   },
+   "nuclei": {
+    "drop": 0.6
+   },
+   "lung": {
+    "scnym": 1.5
+   }
+  },
+  "where": "Section 3.3 (macro F1, percentage points)"
+ },
+ "pbmc_confident_cells_and_gain_1_8": {
+  "value": {
+   "DropSeq": {
+    "confident_percent": 47.4,
+    "cell_types": 8,
+    "gain": 26.8
+   },
+   "inDrops": {
+    "confident_percent": 46.3,
+    "cell_types": 8,
+    "gain": 22.7
+   },
+   "SeqWell": {
+    "confident_percent": 43.7,
+    "cell_types": 7,
+    "gain": 20.1
+   },
+   "CELSeq2": {
+    "confident_percent": 50.4,
+    "cell_types": 4,
+    "gain": 1.3
+   },
+   "SmartSeq2": {
+    "confident_percent": 69.8,
+    "cell_types": 5,
+    "gain": 0.7
+   }
+  },
+  "where": "Discussion, Tables S2 and S8"
+ },
+ "table2_four_metrics": {
+  "value": {
+   "obs": {
+    "overall_accuracy": {
+     "singler": 90.6,
+     "celltypist": 91.6,
+     "scnym": 92.1,
+     "plain": 91.5,
+     "drop": 93.1,
+     "full": 93.3
+    },
+    "macro_precision": {
+     "singler": 83.6,
+     "celltypist": 82.9,
+     "scnym": 86.3,
+     "plain": 84.6,
+     "drop": 86.6,
+     "full": 87.0
+    },
+    "macro_recall": {
+     "singler": 73.2,
+     "celltypist": 78.9,
+     "scnym": 82.0,
+     "plain": 79.9,
+     "drop": 83.8,
+     "full": 85.0
+    },
+    "macro_f1": {
+     "singler": 73.7,
+     "celltypist": 77.3,
+     "scnym": 79.9,
+     "plain": 79.0,
+     "drop": 82.6,
+     "full": 83.2
+    }
+   },
+   "1/8": {
+    "overall_accuracy": {
+     "singler": 86.8,
+     "celltypist": 84.9,
+     "scnym": 78.3,
+     "plain": 84.9,
+     "drop": 88.9,
+     "full": 89.5
+    },
+    "macro_precision": {
+     "singler": 71.8,
+     "celltypist": 74.3,
+     "scnym": 78.7,
+     "plain": 72.8,
+     "drop": 75.8,
+     "full": 80.5
+    },
+    "macro_recall": {
+     "singler": 68.7,
+     "celltypist": 63.5,
+     "scnym": 55.9,
+     "plain": 69.2,
+     "drop": 77.5,
+     "full": 78.3
+    },
+    "macro_f1": {
+     "singler": 65.8,
+     "celltypist": 61.5,
+     "scnym": 56.6,
+     "plain": 66.1,
+     "drop": 73.1,
+     "full": 76.5
+    }
+   }
+  },
+  "macro_f1_interval": {
+   "obs": {
+    "singler": [
+     72.6,
+     74.8
+    ],
+    "celltypist": [
+     76.4,
+     78.2
+    ],
+    "scnym": [
+     78.9,
+     80.9
+    ],
+    "plain": [
+     78.1,
+     79.9
+    ],
+    "drop": [
+     81.6,
+     83.6
+    ],
+    "full": [
+     82.2,
+     84.3
+    ]
+   },
+   "1/8": {
+    "singler": [
+     65.0,
+     66.7
+    ],
+    "celltypist": [
+     60.6,
+     62.4
+    ],
+    "scnym": [
+     55.6,
+     57.3
+    ],
+    "plain": [
+     65.4,
+     66.7
+    ],
+    "drop": [
+     72.5,
+     73.8
+    ],
+    "full": [
+     75.6,
+     77.3
+    ]
+   }
+  },
+  "highest": {
+   "obs": {
+    "overall_accuracy": "full",
+    "macro_precision": "full",
+    "macro_recall": "full",
+    "macro_f1": "full"
+   },
+   "1/4": {
+    "overall_accuracy": "full",
+    "macro_precision": "scnym",
+    "macro_recall": "full",
+    "macro_f1": "full"
+   },
+   "1/8": {
+    "overall_accuracy": "full",
+    "macro_precision": "full",
+    "macro_recall": "full",
+    "macro_f1": "full"
+   },
+   "1k": {
+    "overall_accuracy": "scnym",
+    "macro_precision": "full",
+    "macro_recall": "full",
+    "macro_f1": "full"
+   }
+  },
+  "where": "Table 2, Abstract, Section 3.3, Discussion (observed and one-eighth depth), Supplementary S6 (highest method at the other two depths)"
+ },
+ "six_task_mean_reacq_minus_dropout_interval": {
+  "value": {
+   "obs": [
+    0.7,
+    0.4,
+    0.9
+   ],
+   "1/8": [
+    3.3,
+    2.8,
+    3.8
+   ]
+  },
+  "where": "Section 3.3 (macro F1: difference, lower and upper limit)"
+ },
+ "methods_above_reacq_six_task_mean": {
+  "value": {
+   "obs": {},
+   "1/4": {
+    "macro_precision": {
+     "scnym": 0.2
+    }
+   },
+   "1/8": {},
+   "1k": {
+    "overall_accuracy": {
+     "scnym": 0.3,
+     "drop": 0.3
+    }
+   }
+  },
+  "where": "Abstract, Section 3.3 (none at observed and one-eighth depth), Supplementary S6 (percentage points between the highest value and ReAcq)"
+ },
+ "six_task_mean_loss_obs_to_1_8": {
+  "value": {
+   "plain": 12.9,
+   "full": 6.8
+  },
+  "where": "Abstract, Section 3.3, Discussion (macro F1 at observed minus one-eighth depth: standard training, ReAcq)"
+ },
+ "table4_ablation": {
+  "value": {
+   "a": {
+    "Standard training": {
+     "views": [
+      73.7,
+      67.7,
+      61.9,
+      71.1
+     ],
+     "mean": 68.6
+    },
+    "ReAcq-Rand": {
+     "views": [
+      76.0,
+      72.7,
+      69.0,
+      74.0
+     ],
+     "mean": 72.9
+    },
+    "ReAcq-Rand + adaptation, ReAcq-Rand range": {
+     "views": [
+      77.0,
+      74.9,
+      72.6,
+      75.9
+     ],
+     "mean": 75.1
+    },
+    "ReAcq (ReAcq-Rand + ReAcq-Match)": {
+     "views": [
+      78.8,
+      76.1,
+      73.6,
+      77.5
+     ],
+     "mean": 76.5
+    },
+    "Standard training + ReAcq-Match": {
+     "views": [
+      79.1,
+      76.0,
+      72.9,
+      78.0
+     ],
+     "mean": 76.5
+    },
+    "Random gene dropout": {
+     "views": [
+      78.4,
+      75.6,
+      71.9,
+      77.1
+     ],
+     "mean": 75.7
+    }
+   },
+   "b": [
+    {
+     "row": "ReAcq-Rand (no adaptation)",
+     "liver": [
+      77.1,
+      70.9
+     ],
+     "platform": [
+      79.4,
+      66.7
+     ]
+    },
+    {
+     "row": "Self-training, no re-acquisition",
+     "liver": [
+      77.0,
+      71.5
+     ],
+     "platform": [
+      78.9,
+      67.2
+     ]
+    },
+    {
+     "row": "Estimated depth only",
+     "liver": [
+      77.9,
+      73.5
+     ],
+     "platform": [
+      80.4,
+      73.8
+     ]
+    },
+    {
+     "row": "Estimated depth and gene capture",
+     "liver": [
+      78.6,
+      75.2
+     ],
+     "platform": [
+      82.2,
+      74.6
+     ]
+    },
+    {
+     "row": "ReAcq (ReAcq-Rand + ReAcq-Match)",
+     "liver": [
+      80.0,
+      75.7
+     ],
+     "platform": [
+      82.8,
+      74.8
+     ]
+    }
+   ]
+  },
+  "where": "Section 3.6; a: Fig. 7, Table S12 (last block); b: Table 4"
+ },
+ "nuclei_case": {
+  "value": {
+   "recall_1_8": {
+    "standard": {
+     "B": 41.0,
+     "Cholangiocyte": 50.4,
+     "Endothelial": 88.1,
+     "Hepatocyte": 94.8,
+     "Macrophage": 77.3,
+     "NK": 35.4,
+     "Plasma": 57.8,
+     "Stellate": 60.5,
+     "T": 55.7
+    },
+    "reacq": {
+     "B": 51.0,
+     "Cholangiocyte": 90.2,
+     "Endothelial": 98.9,
+     "Hepatocyte": 93.6,
+     "Macrophage": 97.0,
+     "NK": 44.6,
+     "Plasma": 63.3,
+     "Stellate": 88.2,
+     "T": 81.4
+    }
+   },
+   "to_hepatocyte_1_8": {
+    "standard": {
+     "B": 6.2,
+     "Cholangiocyte": 27.2,
+     "Endothelial": 5.0,
+     "Macrophage": 10.1,
+     "NK": 19.6,
+     "Plasma": 28.9,
+     "Stellate": 17.3,
+     "T": 7.9
+    },
+    "reacq": {
+     "B": 3.8,
+     "Cholangiocyte": 7.0,
+     "Endothelial": 0.6,
+     "Macrophage": 0.9,
+     "NK": 6.7,
+     "Plasma": 25.6,
+     "Stellate": 5.0,
+     "T": 2.6
+    }
+   },
+   "cells": {
+    "B": 14,
+    "Cholangiocyte": 725,
+    "Endothelial": 1271,
+    "Hepatocyte": 18042,
+    "Macrophage": 181,
+    "NK": 32,
+    "Plasma": 6,
+    "Stellate": 662,
+    "T": 89
+   },
+   "mlp_seed17_mislabeled_1_8": {
+    "standard": 539,
+    "reacq": 159,
+    "nuclei": 21022
+   }
+  },
+  "where": "Section 3.5, Fig. 6 (recall and confusion: five-model mean, three seeds, %; mislabeled nuclei printed in Fig. 6B-C: MLP seed 17)"
+ },
+ "capture_genes": {
+  "value": {
+   "n_genes": 259,
+   "pearson_nuclei": 0.79,
+   "pearson_cells": 0.76,
+   "pearson_nuclei_minus_cells": 0.73,
+   "ribosomal_genes": [
+    "RPL22",
+    "RPL28",
+    "RPS11",
+    "RPS13",
+    "RPS15A"
+   ],
+   "ribosomal_rank_est_nuclei": [
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "ribosomal_est_nuclei": [
+    -2.0,
+    -3.0
+   ],
+   "ribosomal_est_cells": [
+    -0.3,
+    -0.7
+   ],
+   "ribosomal_label_nuclei_vs_cells": [
+    -1.5,
+    -2.8
+   ],
+   "ribosomal_fold_nuclei_vs_cells": [
+    4.3,
+    16.9
+   ]
+  },
+  "where": "Abstract and Highlights (depletion of ribosomal protein transcripts), Sections 1 and 3.5, Discussion, Fig. 6F, Supplementary S10 (log gene capture: natural log, centered on the median gene)"
+ },
+ "six_task_mean_reacq_vs_dropout": {
+  "value": {
+   "obs": {
+    "reacq": 83.2,
+    "dropout": 82.6,
+    "difference": 0.7
+   },
+   "1/4": {
+    "reacq": 80.1,
+    "dropout": 78.3,
+    "difference": 1.7
+   },
+   "1/8": {
+    "reacq": 76.5,
+    "dropout": 73.1,
+    "difference": 3.3
+   },
+   "1k": {
+    "reacq": 82.2,
+    "dropout": 80.8,
+    "difference": 1.4
+   }
+  },
+  "where": "Section 3.3, Discussion (advantage over random gene dropout), Supplementary S6 (one-quarter and 1,000-count depth); macro F1, mean over the six tasks of the five-model means"
+ },
+ "lung_gain_range_1_8": {
+  "value": {
+   "gain": [
+    4.4,
+    7.0
+   ],
+   "reacq": [
+    75.4,
+    77.2
+   ]
+  },
+  "where": "Section 3.4 (ReAcq minus standard training per model type at one-eighth depth; ReAcq range)"
+ },
+ "nuclei_recall_gain_range": {
+  "value": [
+   19.7,
+   39.8
+  ],
+  "where": "Section 3.5 (recall at one-eighth depth, five-model mean; cholangiocytes, stellate cells, macrophages, T cells)"
+ },
+ "abstract": {
+  "value": {
+   "six_task_mean_macro_f1": {
+    "obs": {
+     "standard": 79.0,
+     "reacq": 83.2
+    },
+    "1/8": {
+     "standard": 66.1,
+     "reacq": 76.5
+    }
+   },
+   "loss_obs_to_1_8": {
+    "standard": 12.9,
+    "reacq": 6.8
+   },
+   "reacq_highest_six_task_mean": {
+    "obs": {
+     "overall_accuracy": true,
+     "macro_precision": true,
+     "macro_recall": true,
+     "macro_f1": true
+    },
+    "1/8": {
+     "overall_accuracy": true,
+     "macro_precision": true,
+     "macro_recall": true,
+     "macro_f1": true
+    }
+   },
+   "tasks_improved_over_standard": {
+    "obs": "6/6",
+    "1/8": "6/6"
+   },
+   "largest_gain_1_8": {
+    "task": "nuclei",
+    "percentage_points": 19.7
+   },
+   "donors_with_lower_error_1_8": [
+    29,
+    36,
+    39
+   ]
+  },
+  "where": "Abstract"
+ }
+}

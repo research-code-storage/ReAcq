@@ -1,0 +1,20 @@
+{
+ "17": {
+  "spearman_noise_vs_shrink": -0.3892935520374145,
+  "spearman_noise_vs_F": 0.5462695507663283,
+  "penalty_exact_standard": 22.914627462625504,
+  "penalty_exact_module1": 4.162401273846626
+ },
+ "37": {
+  "spearman_noise_vs_shrink": -0.41283932350125147,
+  "spearman_noise_vs_F": 0.5455405967393581,
+  "penalty_exact_standard": 22.289718508720398,
+  "penalty_exact_module1": 4.150410406291485
+ },
+ "71": {
+  "spearman_noise_vs_shrink": -0.38736110096842663,
+  "spearman_noise_vs_F": 0.5455679183695549,
+  "penalty_exact_standard": 22.188114255666733,
+  "penalty_exact_module1": 3.951064694672823
+ }
+}

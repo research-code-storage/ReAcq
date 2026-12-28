@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering
+\caption{The six annotation tasks.}
+\label{tab:data}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}L{1.85cm}L{2.25cm}Yrr@{}}
+\toprule
+Task & Shift & Reference & Queries & \begin{tabular}[t]{@{}r@{}}Reference\\cells\end{tabular} & \begin{tabular}[t]{@{}r@{}}Scored\\cells\end{tabular} \\
+\midrule
+Liver cohorts & Cohort & MacParland atlas & Eight external cohorts & 8,444 & 298,100 \\
+Pancreas & Technology & Two of Baron, Segerstolpe, Lawlor & The third (each in turn) & 1,405--9,566 & 9,881 \\
+PBMC & Technology & 10x Chromium & Drop-seq, inDrops, Seq-Well, CEL-Seq2, Smart-seq2 & 13,028 & 17,947 \\
+Liver whole cells & Cohort & MacParland atlas & Andrews whole cells & 8,444 & 13,107 \\
+Liver nuclei & Cohort and cell versus nucleus & MacParland atlas & Andrews nuclei & 8,444 & 21,022 \\
+Lung & Cohort & Other ten HLCA studies & Held-out study (five in turn) & 72,180--80,864 & 199,298 \\
+\bottomrule
+\end{tabularx}
+\end{table}

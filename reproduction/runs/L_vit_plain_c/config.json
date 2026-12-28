@@ -1,0 +1,17 @@
+{
+ "model": "image",
+ "width": 192,
+ "blocks": 2,
+ "heads": 3,
+ "pretrain": "mae",
+ "pre_steps": 300,
+ "pre_lr": 0.001,
+ "arm": "fixed",
+ "steps": 1500,
+ "batch": 96,
+ "lr": 0.00045,
+ "wd": 0.015,
+ "gene_mask": 0.15,
+ "tissue": "lung",
+ "cap": 800
+}

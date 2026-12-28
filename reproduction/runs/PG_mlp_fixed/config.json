@@ -1,0 +1,11 @@
+{
+ "model": "mlp",
+ "pretrain": "none",
+ "arm": "fixed",
+ "steps": 600,
+ "batch": 160,
+ "lr": 0.001,
+ "wd": 0.01,
+ "gene_mask": 0.25,
+ "tissue": "pancreas"
+}

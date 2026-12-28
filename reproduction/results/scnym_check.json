@@ -1,0 +1,50 @@
+{
+ "scnym": {
+  "Child/obs/no_new_identity": {
+   "macro_f1": 82.67648630256414
+  },
+  "Child/obs/new_identity_discovery": {
+   "macro_f1": 70.6990955942021
+  },
+  "Child/1/8/no_new_identity": {
+   "macro_f1": 16.429409958247756
+  },
+  "Child/1/8/new_identity_discovery": {
+   "macro_f1": 37.27399535138281
+  },
+  "AndrewsNucleus/obs/no_new_identity": {
+   "macro_f1": 84.82928080162785
+  },
+  "AndrewsNucleus/obs/new_identity_discovery": {
+   "macro_f1": 81.85963070885693
+  },
+  "AndrewsNucleus/1/8/no_new_identity": {
+   "macro_f1": 17.235782935114432
+  },
+  "AndrewsNucleus/1/8/new_identity_discovery": {
+   "macro_f1": 46.00456451099373
+  }
+ },
+ "reference_runs": {
+  "Child/obs": {
+   "reacq_mlp": {
+    "macro_f1": 88.07619317080874
+   }
+  },
+  "Child/1/8": {
+   "reacq_mlp": {
+    "macro_f1": 74.9769983027703
+   }
+  },
+  "AndrewsNucleus/obs": {
+   "reacq_mlp": {
+    "macro_f1": 87.31157911717689
+   }
+  },
+  "AndrewsNucleus/1/8": {
+   "reacq_mlp": {
+    "macro_f1": 83.35643978069346
+   }
+  }
+ }
+}

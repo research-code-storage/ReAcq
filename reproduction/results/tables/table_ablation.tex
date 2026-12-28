@@ -1,0 +1,21 @@
+\begin{table}[!htbp]
+\centering
+\caption{Ablation of the adaptation (macro F1, \%, mean of the ViT and the MLP; bold: highest).}
+\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Liver cohorts} & \multicolumn{2}{c}{PBMC and Andrews} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Configuration & Observed & 1/8 & Observed & 1/8 \\
+\midrule
+ReAcq-Rand (no adaptation) & 77.1 & 70.9 & 79.4 & 66.7 \\
+\midrule
+Self-training, no re-acquisition & 77.0 & 71.5 & 78.9 & 67.2 \\
+Estimated depth only & 77.9 & 73.5 & 80.4 & 73.8 \\
+Estimated depth and gene capture & 78.6 & 75.2 & 82.2 & 74.6 \\
+ReAcq (ReAcq-Rand + ReAcq-Match) & \textbf{80.0} & \textbf{75.7} & \textbf{82.8} & \textbf{74.8} \\
+\bottomrule
+\end{tabularx}
+\end{table}

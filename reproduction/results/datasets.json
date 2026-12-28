@@ -1,0 +1,157 @@
+{
+ "MacParland": {
+  "cells": 8444,
+  "all_cells": 8444,
+  "donors": 5,
+  "median_library": 3623.0
+ },
+ "Edinburgh": {
+  "cells": 62697,
+  "all_cells": 62697,
+  "donors": 17,
+  "median_library": 7698.0
+ },
+ "Narmada": {
+  "cells": 37765,
+  "all_cells": 37765,
+  "donors": 23,
+  "median_library": 6311.0
+ },
+ "Watson": {
+  "cells": 107051,
+  "all_cells": 107051,
+  "donors": 23,
+  "median_library": 4677.0
+ },
+ "Guilliams": {
+  "cells": 41178,
+  "all_cells": 41178,
+  "donors": 19,
+  "median_library": 2022.0
+ },
+ "Thomann": {
+  "cells": 14957,
+  "all_cells": 14957,
+  "donors": 4,
+  "median_library": 4748.0
+ },
+ "AdultT0": {
+  "cells": 8870,
+  "all_cells": 8870,
+  "donors": 6,
+  "median_library": 1817.0
+ },
+ "AdultT1": {
+  "cells": 16269,
+  "all_cells": 16269,
+  "donors": 6,
+  "median_library": 2512.0
+ },
+ "Child": {
+  "cells": 9313,
+  "all_cells": 9313,
+  "donors": 2,
+  "median_library": 7702.0
+ },
+ "AndrewsCell": {
+  "cells": 13107,
+  "all_cells": 13107,
+  "donors": 3,
+  "median_library": 1708.0
+ },
+ "AndrewsNucleus": {
+  "cells": 21022,
+  "all_cells": 21022,
+  "donors": 3,
+  "median_library": 8111.0
+ },
+ "Baron": {
+  "cells": 8476,
+  "all_cells": 8531,
+  "donors": 4,
+  "median_library": 5084.0
+ },
+ "Segerstolpe": {
+  "cells": 1035,
+  "all_cells": 1035,
+  "donors": 6,
+  "median_library": 364983.0
+ },
+ "Lawlor": {
+  "cells": 370,
+  "all_cells": 370,
+  "donors": 5,
+  "median_library": 1733254.0
+ },
+ "Ref10x": {
+  "cells": 13028,
+  "all_cells": 13028,
+  "donors": 2,
+  "median_library": 2681.0
+ },
+ "DropSeq": {
+  "cells": 6584,
+  "all_cells": 6584,
+  "donors": 2,
+  "median_library": 1427.0
+ },
+ "inDrops": {
+  "cells": 6584,
+  "all_cells": 6584,
+  "donors": 2,
+  "median_library": 661.0
+ },
+ "SeqWell": {
+  "cells": 3727,
+  "all_cells": 3727,
+  "donors": 2,
+  "median_library": 794.0
+ },
+ "CELSeq2": {
+  "cells": 526,
+  "all_cells": 526,
+  "donors": 2,
+  "median_library": 6003.5
+ },
+ "SmartSeq2": {
+  "cells": 526,
+  "all_cells": 526,
+  "donors": 2,
+  "median_library": 328457.5
+ },
+ "Krasnow_2020": {
+  "cells": 59737,
+  "all_cells": 59737,
+  "donors": 3,
+  "median_library": 4292.0,
+  "training_cells": 72180
+ },
+ "Seibold_2020": {
+  "cells": 32850,
+  "all_cells": 32850,
+  "donors": 14,
+  "median_library": 24654.5,
+  "training_cells": 80864
+ },
+ "Lafyatis_Rojas_2019": {
+  "cells": 24008,
+  "all_cells": 24008,
+  "donors": 6,
+  "median_library": 3750.5,
+  "training_cells": 75003
+ },
+ "Teichmann_Meyer_2019": {
+  "cells": 12157,
+  "all_cells": 12157,
+  "donors": 6,
+  "median_library": 7832.0,
+  "training_cells": 78313
+ },
+ "Barbry_Leroy_2020": {
+  "cells": 70546,
+  "all_cells": 70546,
+  "donors": 10,
+  "median_library": 4444.0,
+  "training_cells": 76911
+ }
+}

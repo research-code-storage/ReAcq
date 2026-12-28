@@ -1,0 +1,46 @@
+\begin{table}[H]
+\centering
+\caption{Datasets.}
+\label{tab:S-datasets}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrr}
+\toprule
+Dataset & Role & Scored cells & Donors & Median library size \\
+\midrule
+\multicolumn{5}{l}{\textit{Liver}} \\
+MacParland & reference & 8,444 & 5 & 3,623 \\
+Edinburgh & query & 62,697 & 17 & 7,698 \\
+Narmada & query & 37,765 & 23 & 6,311 \\
+Watson & query, nuclei & 107,051 & 23 & 4,677 \\
+Guilliams & query & 41,178 & 19 & 2,022 \\
+Thomann & query & 14,957 & 4 & 4,748 \\
+Adult, before perfusion & query & 8,870 & 6 & 1,817 \\
+Adult, after perfusion & query & 16,269 & 6 & 2,512 \\
+Pediatric & query & 9,313 & 2 & 7,702 \\
+Andrews whole cells & query & 13,107 & 3 & 1,708 \\
+Andrews nuclei & query, nuclei & 21,022 & 3 & 8,111 \\
+\midrule
+\multicolumn{5}{l}{\textit{Pancreas (each dataset held out once)}} \\
+Baron & inDrops & 8,476 & 4 & 5,084 \\
+Segerstolpe & Smart-seq2 & 1,035 & 6 & 364,983 (reads) \\
+Lawlor & SMARTer & 370 & 5 & 1,733,254 (reads) \\
+\midrule
+\multicolumn{5}{l}{\textit{PBMC}} \\
+10x Chromium & reference & 13,028 & 2 & 2,681 \\
+Drop-seq & query & 6,584 & 2 & 1,427 \\
+inDrops & query & 6,584 & 2 & 661 \\
+Seq-Well & query & 3,727 & 2 & 794 \\
+CEL-Seq2 & query & 526 & 2 & 6,003.5 \\
+Smart-seq2 & query & 526 & 2 & 328,457.5 (reads) \\
+\midrule
+\multicolumn{5}{l}{\textit{Lung (HLCA core)}} \\
+Other ten studies & reference & 72,180--80,864 & -- & -- \\
+Krasnow 2020 & held out & 59,737 & 3 & 4,292 \\
+Seibold 2020 & held out & 32,850 & 14 & 24,654.5 \\
+Lafyatis--Rojas 2019 & held out & 24,008 & 6 & 3,750.5 \\
+Teichmann--Meyer 2019 & held out & 12,157 & 6 & 7,832 \\
+Barbry--Leroy 2020 & held out & 70,546 & 10 & 4,444 \\
+\bottomrule
+\end{tabular}
+\end{table}

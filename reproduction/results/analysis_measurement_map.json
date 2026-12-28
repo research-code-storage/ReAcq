@@ -1,0 +1,292 @@
+{
+ "_prior": {
+  "liver": {
+   "depth_min": 0.125,
+   "capture_sd": 0.5,
+   "ambient_max": 0.01859154999256134,
+   "reference_panel_share": 0.1859154999256134,
+   "reference_median_library": 3623.0
+  },
+  "pbmc": {
+   "depth_min": 0.125,
+   "capture_sd": 0.5,
+   "ambient_max": 0.016875489056110384,
+   "reference_panel_share": 0.16875489056110382,
+   "reference_median_library": 2681.0
+  }
+ },
+ "liver": {
+  "Edinburgh": {
+   "obs": {
+    "depth": 2.1247584874413468,
+    "capture_sd": 0.46334776282310486,
+    "ambient": 0.0,
+    "confident": 0.9855814576148987,
+    "classes_capture": 9,
+    "classes_ambient": 9
+   },
+   "8": {
+    "depth": 0.2655258073419818,
+    "capture_sd": 0.45687171816825867,
+    "ambient": 0.0,
+    "confident": 0.9461537003517151,
+    "classes_capture": 9,
+    "classes_ambient": 9
+   }
+  },
+  "Narmada": {
+   "obs": {
+    "depth": 1.7419265801821695,
+    "capture_sd": 0.4177393913269043,
+    "ambient": 0.0,
+    "confident": 0.9403680562973022,
+    "classes_capture": 9,
+    "classes_ambient": 9
+   },
+   "8": {
+    "depth": 0.21805133866961082,
+    "capture_sd": 0.425249844789505,
+    "ambient": 0.0,
+    "confident": 0.8726069331169128,
+    "classes_capture": 9,
+    "classes_ambient": 9
+   }
+  },
+  "Watson": {
+   "obs": {
+    "depth": 1.2909191277946452,
+    "capture_sd": 0.7139937281608582,
+    "ambient": 0.0,
+    "confident": 0.97283536195755,
+    "classes_capture": 9,
+    "classes_ambient": 9
+   },
+   "8": {
+    "depth": 0.16146839635661053,
+    "capture_sd": 0.7079738974571228,
+    "ambient": 0.0,
+    "confident": 0.9350122809410095,
+    "classes_capture": 9,
+    "classes_ambient": 9
+   }
+  },
+  "Guilliams": {
+   "obs": {
+    "depth": 0.5581010212531051,
+    "capture_sd": 0.48450297117233276,
+    "ambient": 0.0,
+    "confident": 0.9539802670478821,
+    "classes_capture": 8,
+    "classes_ambient": 8
+   },
+   "8": {
+    "depth": 0.07010764559757107,
+    "capture_sd": 0.4835079610347748,
+    "ambient": 0.0,
+    "confident": 0.8238136768341064,
+    "classes_capture": 8,
+    "classes_ambient": 8
+   }
+  },
+  "Thomann": {
+   "obs": {
+    "depth": 1.3105161468396356,
+    "capture_sd": 0.4823731780052185,
+    "ambient": 0.0,
+    "confident": 0.9635621905326843,
+    "classes_capture": 8,
+    "classes_ambient": 8
+   },
+   "8": {
+    "depth": 0.16395252553132764,
+    "capture_sd": 0.4699101150035858,
+    "ambient": 0.0,
+    "confident": 0.8936952352523804,
+    "classes_capture": 8,
+    "classes_ambient": 8
+   }
+  },
+  "AdultT0": {
+   "obs": {
+    "depth": 0.5015180789401049,
+    "capture_sd": 0.7161532044410706,
+    "ambient": 0.0,
+    "confident": 0.939797043800354,
+    "classes_capture": 6,
+    "classes_ambient": 5
+   },
+   "8": {
+    "depth": 0.06265525807341982,
+    "capture_sd": 0.6978428363800049,
+    "ambient": 0.0,
+    "confident": 0.8161217570304871,
+    "classes_capture": 6,
+    "classes_ambient": 5
+   }
+  },
+  "AdultT1": {
+   "obs": {
+    "depth": 0.6933480540988132,
+    "capture_sd": 0.6772809624671936,
+    "ambient": 0.0,
+    "confident": 0.9089065194129944,
+    "classes_capture": 7,
+    "classes_ambient": 6
+   },
+   "8": {
+    "depth": 0.08694452111509798,
+    "capture_sd": 0.6777771711349487,
+    "ambient": 0.0,
+    "confident": 0.8238367438316345,
+    "classes_capture": 7,
+    "classes_ambient": 6
+   }
+  },
+  "Child": {
+   "obs": {
+    "depth": 2.1258625448523323,
+    "capture_sd": 0.6819190382957458,
+    "ambient": 0.01888614147901535,
+    "confident": 0.9111993908882141,
+    "classes_capture": 4,
+    "classes_ambient": 4
+   },
+   "8": {
+    "depth": 0.2655258073419818,
+    "capture_sd": 0.6700718402862549,
+    "ambient": 0.014212261885404587,
+    "confident": 0.9018576145172119,
+    "classes_capture": 4,
+    "classes_ambient": 4
+   }
+  },
+  "AndrewsCell": {
+   "obs": {
+    "depth": 0.4714325144907535,
+    "capture_sd": 0.39500656723976135,
+    "ambient": 0.010859236121177673,
+    "confident": 0.9684901237487793,
+    "classes_capture": 9,
+    "classes_ambient": 9
+   },
+   "8": {
+    "depth": 0.05879105713497102,
+    "capture_sd": 0.3935854732990265,
+    "ambient": 0.0,
+    "confident": 0.9303425550460815,
+    "classes_capture": 9,
+    "classes_ambient": 9
+   }
+  },
+  "AndrewsNucleus": {
+   "obs": {
+    "depth": 2.2387524151255866,
+    "capture_sd": 0.791614294052124,
+    "ambient": 0.00016814284026622772,
+    "confident": 0.9740747809410095,
+    "classes_capture": 6,
+    "classes_ambient": 6
+   },
+   "8": {
+    "depth": 0.27905051062655256,
+    "capture_sd": 0.7483314275741577,
+    "ambient": 0.0,
+    "confident": 0.9598991274833679,
+    "classes_capture": 6,
+    "classes_ambient": 6
+   }
+  }
+ },
+ "pbmc": {
+  "DropSeq": {
+   "obs": {
+    "depth": 0.5322640805669526,
+    "capture_sd": 0.42491021752357483,
+    "ambient": 0.0,
+    "confident": 0.6647934317588806,
+    "classes_capture": 8,
+    "classes_ambient": 8
+   },
+   "8": {
+    "depth": 0.0660201417381574,
+    "capture_sd": 0.40014365315437317,
+    "ambient": 0.0,
+    "confident": 0.47433170676231384,
+    "classes_capture": 8,
+    "classes_ambient": 8
+   }
+  },
+  "inDrops": {
+   "obs": {
+    "depth": 0.24654979485266693,
+    "capture_sd": 0.4344296455383301,
+    "ambient": 0.009987181052565575,
+    "confident": 0.6751214861869812,
+    "classes_capture": 9,
+    "classes_ambient": 9
+   },
+   "8": {
+    "depth": 0.030958597538232,
+    "capture_sd": 0.4084126353263855,
+    "ambient": 0.0,
+    "confident": 0.4633961021900177,
+    "classes_capture": 8,
+    "classes_ambient": 8
+   }
+  },
+  "SeqWell": {
+   "obs": {
+    "depth": 0.2961581499440507,
+    "capture_sd": 0.4821934401988983,
+    "ambient": 0.0032734842970967293,
+    "confident": 0.6605849266052246,
+    "classes_capture": 8,
+    "classes_ambient": 8
+   },
+   "8": {
+    "depth": 0.03692651995524058,
+    "capture_sd": 0.4408293068408966,
+    "ambient": 0.0,
+    "confident": 0.43654415011405945,
+    "classes_capture": 7,
+    "classes_ambient": 7
+   }
+  },
+  "CELSeq2": {
+   "obs": {
+    "depth": 2.2392763894069376,
+    "capture_sd": 0.516545832157135,
+    "ambient": 0.02622044924646616,
+    "confident": 0.5646387934684753,
+    "classes_capture": 5,
+    "classes_ambient": 5
+   },
+   "8": {
+    "depth": 0.2804923535994032,
+    "capture_sd": 0.47408655285835266,
+    "ambient": 0.013754465617239475,
+    "confident": 0.5038022994995117,
+    "classes_capture": 4,
+    "classes_ambient": 4
+   }
+  },
+  "SmartSeq2": {
+   "obs": {
+    "depth": 122.5130548302872,
+    "capture_sd": 0.7925741672515869,
+    "ambient": 0.0,
+    "confident": 0.6939163208007812,
+    "classes_capture": 5,
+    "classes_ambient": 5
+   },
+   "8": {
+    "depth": 15.376352107422603,
+    "capture_sd": 0.807891309261322,
+    "ambient": 0.0,
+    "confident": 0.697718620300293,
+    "classes_capture": 5,
+    "classes_ambient": 5
+   }
+  }
+ }
+}

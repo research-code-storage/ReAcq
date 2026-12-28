@@ -1,0 +1,19 @@
+{
+ "model": "linear",
+ "pretrain": "none",
+ "arm": "D",
+ "steps": 600,
+ "batch": 160,
+ "lr": 0.001,
+ "wd": 0.01,
+ "gene_mask": 0.25,
+ "lam": 0.5,
+ "acq_mode": "genedrop",
+ "retention": [
+  1,
+  0.5,
+  0.25,
+  0.125
+ ],
+ "tissue": "pancreas"
+}

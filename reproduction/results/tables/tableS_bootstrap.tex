@@ -1,0 +1,47 @@
+\begin{table}[H]
+\centering
+\caption{Difference in macro F1 (percentage points) between ReAcq and each comparison method, with 95\% bootstrap intervals.}
+\label{tab:S-bootstrap}
+\footnotesize
+\begin{tabular}{llcc}
+\toprule
+Task & Comparison method & Observed depth & One-eighth depth \\
+\midrule
+Liver cohorts & Standard training & +4.7 [4.4, 4.9] & +9.5 [9.2, 9.9] \\
+ & Random gene dropout & +0.7 [0.5, 0.8] & +1.4 [1.1, 1.7] \\
+ & scNym & +2.1 [1.7, 2.4] & +19.7 [19.0, 20.4] \\
+ & SingleR & +7.0 [6.4, 7.5] & +9.2 [8.6, 9.8] \\
+ & CellTypist & +5.8 [5.3, 6.4] & +13.3 [12.5, 14.1] \\
+\midrule
+Pancreas & Standard training & +1.4 [1.0, 1.9] & +3.8 [3.4, 4.3] \\
+ & Random gene dropout & +0.9 [0.5, 1.5] & +2.0 [1.6, 2.6] \\
+ & scNym & +0.3 [$-$0.3, 1.0] & +3.2 [2.6, 3.8] \\
+ & SingleR & $-$1.9 [$-$2.8, $-$1.1] & +0.1 [$-$1.0, 1.0] \\
+ & CellTypist & +0.7 [0.1, 1.7] & +6.8 [6.2, 7.6] \\
+\midrule
+PBMC & Standard training & +2.4 [1.8, 3.0] & +14.3 [13.5, 15.2] \\
+ & Random gene dropout & $-$0.5 [$-$0.9, $-$0.1] & +5.1 [4.4, 5.8] \\
+ & scNym & +3.1 [2.4, 3.7] & +23.4 [22.2, 24.6] \\
+ & SingleR & +3.0 [2.1, 4.1] & +8.2 [7.1, 9.2] \\
+ & CellTypist & +5.3 [4.3, 6.4] & +17.5 [16.2, 19.0] \\
+\midrule
+Liver whole cells & Standard training & +8.0 [7.4, 8.7] & +9.2 [8.4, 10.0] \\
+ & Random gene dropout & +2.5 [2.2, 2.9] & +2.6 [1.8, 3.5] \\
+ & scNym & +4.9 [4.2, 5.7] & +22.5 [21.0, 24.1] \\
+ & SingleR & +15.3 [13.5, 17.2] & +11.3 [9.4, 13.1] \\
+ & CellTypist & +9.5 [8.5, 10.6] & +13.3 [11.8, 14.7] \\
+\midrule
+Liver nuclei & Standard training & +8.2 [6.4, 10.4] & +19.7 [17.1, 22.0] \\
+ & Random gene dropout & $-$0.6 [$-$2.0, 0.6] & +4.1 [1.0, 6.8] \\
+ & scNym & +11.0 [8.7, 13.3] & +48.9 [44.7, 53.1] \\
+ & SingleR & +28.9 [23.6, 34.5] & +26.5 [22.2, 30.0] \\
+ & CellTypist & +12.2 [9.1, 15.5] & +30.5 [27.6, 33.1] \\
+\midrule
+Lung & Standard training & +0.6 [0.4, 1.1] & +5.7 [5.5, 6.3] \\
+ & Random gene dropout & +1.0 [0.5, 1.4] & +4.9 [4.5, 5.3] \\
+ & scNym & $-$1.5 [$-$2.7, $-$0.1] & +1.5 [0.4, 3.4] \\
+ & SingleR & +5.0 [3.9, 5.7] & +9.0 [8.2, 9.7] \\
+ & CellTypist & +2.1 [1.7, 2.9] & +8.5 [8.0, 9.4] \\
+\bottomrule
+\end{tabular}
+\end{table}

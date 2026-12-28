@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering
+\caption{Four metrics (\%) on the liver cohorts task.}
+\label{tab:S-liver}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{p{1.7cm}p{1.9cm}lcccccccc}
+\toprule
+ & & & \multicolumn{2}{c}{Overall accuracy} & \multicolumn{2}{c}{Macro precision} & \multicolumn{2}{c}{Macro recall} & \multicolumn{2}{c}{Macro F1} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Reference & Queries & Method & Obs. & 1/8 & Obs. & 1/8 & Obs. & 1/8 & Obs. & 1/8 \\
+\midrule
+\multirow{7}{1.7cm}{\raggedright MacParland atlas} & \multirow{7}{1.9cm}{\raggedright Eight external cohorts} & SingleR & 89.6 & 83.6 & 84.4 & 70.0 & 74.0 & 69.0 & 72.1 & 64.1 \\
+ &  & CellTypist & 88.6 & 81.1 & 83.6 & 75.1 & 75.7 & 64.9 & 73.3 & 60.1 \\
+ &  & scNym & 87.5 & 78.7 & \textbf{88.8} & \textbf{81.3} & 78.9 & 53.2 & 77.0 & 53.6 \\
+ &  & Standard training & 86.9 & 80.3 & 84.3 & 70.2 & 76.4 & 67.9 & 74.4 & 63.8 \\
+ &  & Random gene dropout & \textbf{89.9} & \textbf{86.6} & 86.6 & 77.3 & 80.6 & 75.5 & 78.4 & 71.9 \\
+ &  & ReAcq-Rand & 88.3 & 83.6 & 84.7 & 74.4 & 78.0 & 72.8 & 75.6 & 68.5 \\
+ &  & ReAcq & 89.6 & 86.1 & 86.9 & 80.9 & \textbf{81.9} & \textbf{76.3} & \textbf{79.1} & \textbf{73.3} \\
+\bottomrule
+\end{tabular}
+\end{table}
