@@ -17,9 +17,9 @@ the paper; the preparation scripts draw them first from the same random stream, 
 | folder | contents | public source | built by |
 |---|---|---|---|
 | `data/MacParland.npz` | liver reference, 8,444 cells, 10 classes, 1,970-gene marker panel | MacParland et al., Nat Commun 2018 (GEO GSE115469) | `exp/prep_liver.py` |
-| `data/{Edinburgh,Narmada,Watson,Guilliams,Thomann}.npz` | Human Liver Cell Atlas studies, labels mapped to the 10 reference classes | HLiCA versioned atlas asset (Edgar et al., bioRxiv 2026) | `exp/prep_hlica.py`, `exp/prep_liver.py` |
+| `data/{Edinburgh,Narmada,Watson,Guilliams,Thomann}.npz` | Human Liver Cell Atlas studies, labels mapped to the 10 reference classes | HLiCA, dataset "human liver all cells" (Edgar et al., bioRxiv 2026; CZ CELLxGENE Discover, https://cellxgene.cziscience.com/collections/059202e1-1f1b-483f-9151-f3a25a380c39), saved as `ext/hlica/hlica.h5ad`; the script checks the SHA-256 of the version used | `exp/prep_hlica.py`, `exp/prep_liver.py` |
 | `data/{AdultT0,AdultT1,Child}.npz` | adult liver before/after normothermic perfusion; pediatric background liver | Trebo et al., Mol Cancer 2025 (Zenodo 10.5281/zenodo.16939324); Bondoc et al., Commun Biol 2021 (GEO GSE180666) | `exp/prep_liver.py` |
-| `data/{AndrewsCell,AndrewsNucleus}.npz` | whole cells and nuclei of donors C58, C70, C72 | Andrews et al., Hepatol Commun 2022 (GEO GSE185477; HLiCA asset) | `exp/prep_paired.py` |
+| `data/{AndrewsCell,AndrewsNucleus}.npz` | whole cells and nuclei of donors C58, C70, C72 | Andrews et al., Hepatol Commun 2022 (GEO GSE185477), taken from the HLiCA file above | `exp/prep_paired.py` |
 | `data/pancreas/` | Baron (inDrops), Segerstolpe (Smart-seq2), Lawlor (SMARTer); 10 classes; 1,064 marker genes detected in all three datasets | GEO GSE84133; ArrayExpress E-MTAB-5061; GEO GSE86469 | `exp/prep_pancreas.py` |
 | `data/pbmc/` | 10x reference and Drop-seq, inDrops, Seq-Well, CEL-Seq2, Smart-seq2 queries; 9 types; 805 genes | Ding et al., Nat Biotechnol 2020 (SeuratData `pbmcsca`; GEO GSE132044) | `exp/prep_paired.py` |
 | `data/lung/` | 11 studies of the HLCA core, 16 classes, 1,393 genes | Sikkema et al., Nat Med 2023 (CZ CELLxGENE Discover, HLCA core) | `exp/prep_lung.py` |
