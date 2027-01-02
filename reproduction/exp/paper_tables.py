@@ -423,8 +423,8 @@ def tableS_bootstrap():
 
 
 # ---------------------------------------------------------------------------------------------------- main-text tables
-TASK_ROWS = {'liver': ('Liver cohorts', 'Cohort', 'MacParland atlas', 'Eight external cohorts'),
-             'pancreas': ('Pancreas', 'Technology', 'Two of Baron, Segerstolpe, Lawlor', 'The third (each in turn)'),
+TASK_ROWS = {'liver': ('Liver cohorts', 'Cohort', 'MacParland atlas', 'Eight external cohorts (one single-nucleus)'),
+             'pancreas': ('Pancreas', 'Technology', 'Two of Baron, Segerstolpe, Lawlor', 'Held-out dataset (three in turn)'),
              'pbmc': ('PBMC', 'Technology', '10x Chromium', 'Drop-seq, inDrops, Seq-Well, CEL-Seq2, Smart-seq2'),
              'cells': ('Liver whole cells', 'Cohort', 'MacParland atlas', 'Andrews whole cells'),
              'nuclei': ('Liver nuclei', 'Cohort and cell versus nucleus', 'MacParland atlas',
@@ -444,15 +444,18 @@ def table_data():
     lu = [DS[g]['training_cells'] for g in TASK_GROUPS['lung']]
     train['pancreas'] = f'{min(pa):,}--{max(pa):,}'
     train['lung'] = f'{min(lu):,}--{max(lu):,}'
-    lines = [r'\begin{table}[!htbp]', r'\centering',
-             r'\caption{The six annotation tasks.}',
+    lines = [r'\begin{table}[!htb]', r'\centering',
+             r'\caption{The six annotation tasks. Scored cells: query cells whose cell type is present in the reference. '
+             r'Ranges: the reference depends on the held-out data.}',
              r'\label{tab:data}', r'\footnotesize', r'\setlength{\tabcolsep}{3pt}',
-             r'\begin{tabularx}{\textwidth}{@{}L{2.6cm}L{1.85cm}L{2.25cm}Yrr@{}}', r'\toprule',
+             r'\begin{tabularx}{\textwidth}{@{}L{2.6cm}L{1.75cm}L{2.2cm}Yrr@{}}', r'\toprule',
              r'Task & Shift & Reference & Queries & '
              r'\begin{tabular}[t]{@{}r@{}}Reference\\cells\end{tabular} & \begin{tabular}[t]{@{}r@{}}Scored\\cells\end{tabular} \\',
              r'\midrule']
     for t, _ in TASKS:
         name, shift, tr, ev = TASK_ROWS[t]
+        if t != TASKS[0][0]:
+            lines.append(r'\addlinespace[2pt]')
         scored = sum(DS[g]['cells'] for g in TASK_GROUPS[t])
         lines.append(f'{name} & {shift} & {tr} & {ev} & {train[t]} & {scored:,} \\\\')
     lines += [r'\bottomrule', r'\end{tabularx}']

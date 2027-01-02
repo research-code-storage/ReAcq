@@ -1,18 +1,23 @@
-\begin{table}[!htbp]
+\begin{table}[!htb]
 \centering
-\caption{The six annotation tasks.}
+\caption{The six annotation tasks. Scored cells: query cells whose cell type is present in the reference. Ranges: the reference depends on the held-out data.}
 \label{tab:data}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{@{}L{2.6cm}L{1.85cm}L{2.25cm}Yrr@{}}
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}L{1.75cm}L{2.2cm}Yrr@{}}
 \toprule
 Task & Shift & Reference & Queries & \begin{tabular}[t]{@{}r@{}}Reference\\cells\end{tabular} & \begin{tabular}[t]{@{}r@{}}Scored\\cells\end{tabular} \\
 \midrule
-Liver cohorts & Cohort & MacParland atlas & Eight external cohorts & 8,444 & 298,100 \\
-Pancreas & Technology & Two of Baron, Segerstolpe, Lawlor & The third (each in turn) & 1,405--9,566 & 9,881 \\
+Liver cohorts & Cohort & MacParland atlas & Eight external cohorts (one single-nucleus) & 8,444 & 298,100 \\
+\addlinespace[2pt]
+Pancreas & Technology & Two of Baron, Segerstolpe, Lawlor & Held-out dataset (three in turn) & 1,405--9,566 & 9,881 \\
+\addlinespace[2pt]
 PBMC & Technology & 10x Chromium & Drop-seq, inDrops, Seq-Well, CEL-Seq2, Smart-seq2 & 13,028 & 17,947 \\
+\addlinespace[2pt]
 Liver whole cells & Cohort & MacParland atlas & Andrews whole cells & 8,444 & 13,107 \\
+\addlinespace[2pt]
 Liver nuclei & Cohort and cell versus nucleus & MacParland atlas & Andrews nuclei & 8,444 & 21,022 \\
+\addlinespace[2pt]
 Lung & Cohort & Other ten HLCA studies & Held-out study (five in turn) & 72,180--80,864 & 199,298 \\
 \bottomrule
 \end{tabularx}
