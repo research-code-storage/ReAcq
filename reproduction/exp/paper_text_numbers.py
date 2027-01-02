@@ -3,7 +3,8 @@ recomputed from the result files.
 Inputs: results/paper_numbers.json, results/analysis_measurement_map.json, results/analysis_paper_extra.json,
 results/analysis_linear.json (inside paper_numbers.json), results/datasets.json, results/analysis_bootstrap.json.
 Output: results/text_numbers.json (each entry: value(s) and where it appears). All values are computed from the unrounded
-results and rounded once, as printed (metrics in % with one decimal; differences in percentage points).
+results and rounded once, as printed (metrics in % with one decimal). A difference (percentage points) of two values printed in the paper
+is the difference of the printed values (function dif).
 Comparisons ("exceeds", "in n of m") use the unrounded values."""
 import json
 from pathlib import Path
@@ -21,6 +22,7 @@ V = {'obs': 0, '1/4': 1, '1/8': 2, '1k': 3}
 V2 = {'obs': 0, '1/8': 2}      # the two depths of Tables S9, S13 and S14
 r1 = lambda x: float(np.round(x, 1))
 r2 = lambda x: float(np.round(x, 2))
+dif = lambda x, y: r1(float(f'{x:.1f}') - float(f'{y:.1f}'))      # difference of two values as printed (one decimal)
 
 
 def cfg(t, a, c):
@@ -55,7 +57,7 @@ def count(better, worse, models=A, views=V, metric='f1'):
 
 N = {}
 # ---- Section 3.2, Fig. 3A: loss from observed to 1/8 with standard training (liver)
-drop = {a: r1(f1('liver', a, 'plain', '1/8') - f1('liver', a, 'plain', 'obs')) for a in A}
+drop = {a: dif(f1('liver', a, 'plain', '1/8'), f1('liver', a, 'plain', 'obs')) for a in A}
 N['fig3a_liver_standard_change_obs_to_1_8'] = dict(value=drop, where='Section 3.2, Fig. 3A')
 
 # ---- Fig. 3B: measurement estimates and the preset shift criteria
@@ -85,7 +87,7 @@ N['module1_beats_standard_nonlinear_1_8'] = dict(value=count('m1', 'plain', NONL
 # ---- Section 3.6: ablation on the liver cohorts
 AB = E['liver_ablation']
 fo = {a: AB[a]['fixed_params_same_operator']['f1'] for a in NONLIN}
-N['ablation_estimated_minus_range'] = dict(value={a: [r1(AB[a]['m12']['f1'][j] - fo[a][j]) for j in V.values()] for a in NONLIN},
+N['ablation_estimated_minus_range'] = dict(value={a: [dif(AB[a]['m12']['f1'][j], fo[a][j]) for j in V.values()] for a in NONLIN},
                                            n_positive=f"{sum(AB[a]['m12']['f1'][j] > fo[a][j] for a in NONLIN for j in V.values())}/16",
                                            where='Supplementary S11 (estimated parameters versus ReAcq-Rand range, four depths)')
 st = {a: AB[a]['self_training']['f1'] for a in NONLIN if AB[a].get('self_training', {}).get('f1')}
@@ -101,7 +103,7 @@ N['plain_base_module2_beats_standard_every_view'] = dict(
     where='Section 3.6')
 
 # ---- Section 3.3: largest gain
-N['task_gain_1_8'] = dict(value={t: r1(mean5(t, 'full', '1/8') - mean5(t, 'plain', '1/8')) for t in T},
+N['task_gain_1_8'] = dict(value={t: dif(mean5(t, 'full', '1/8'), mean5(t, 'plain', '1/8')) for t in T},
                          largest=max(T, key=lambda t: mean5(t, 'full', '1/8') - mean5(t, 'plain', '1/8')),
                          where='Abstract (liver nuclei), Highlights, Section 3.3 (five-model mean, ReAcq minus standard training at one-eighth depth)')
 
@@ -110,7 +112,7 @@ N['lung_1_8_standard_to_full'] = dict(value={a: [r1(f1('lung', a, 'plain', '1/8'
                                            | {'mean5': [r1(mean5('lung', 'plain', '1/8')), r1(mean5('lung', 'full', '1/8'))]},
                                            where='Section 3.4 (range over the models), Tables 3, S6 and S7')
 N['lung_tools_1_8'] = dict(value={b: r1(B['lung'][b]['f1'][2]) for b in ('singler', 'celltypist', 'scnym')}, where='Section 3.4, Table S6')
-gd = {a: f1('lung', a, 'full', '1/8') - f1('lung', a, 'drop', '1/8') for a in A}
+gd = {a: dif(f1('lung', a, 'full', '1/8'), f1('lung', a, 'drop', '1/8')) for a in A}
 N['lung_full_minus_dropout_1_8'] = dict(value=[r1(min(gd.values())), r1(max(gd.values()))], where='Section 3.4')
 L = EX['donors_lung']
 N['lung_donors_share_lower_range'] = dict(value={v: [r1(min(L[a]['share_lower'][j] for a in A)), r1(max(L[a]['share_lower'][j] for a in A))] for v, j in V.items() if v in ('obs', '1/8')},
@@ -128,8 +130,8 @@ for name in ('singler', 'celltypist', 'scnym'):
     N[f'full_beats_{name}'] = dict(value=f'{sum(per_view.values())}/{len(T) * len(A) * len(V)}', per_view={v: f'{w}/{len(T) * len(A)}' for v, w in per_view.items()},
                                    where='Supplementary S6')
 
-lung_lg = {g: dict(loss=r1(np.mean([cfg('lung', a, 'plain')['per_group'][g][0] - cfg('lung', a, 'plain')['per_group'][g][2] for a in A])),
-                   gain=r1(np.mean([cfg('lung', a, 'full')['per_group'][g][2] - cfg('lung', a, 'plain')['per_group'][g][2] for a in A])))
+_gm = lambda c, g, j: float(np.mean([cfg('lung', a, c)['per_group'][g][j] for a in A]))      # five-model mean printed in Table S8
+lung_lg = {g: dict(loss=dif(_gm('plain', g, 0), _gm('plain', g, 2)), gain=dif(_gm('full', g, 2), _gm('plain', g, 2)))
            for g in cfg('lung', 'mlp', 'full')['per_group']}
 N['lung_loss_and_gain_1_8'] = dict(value=lung_lg,
                                    where='Section 3.4, Supplementary S7 (five-model means: loss = standard training, observed minus one-eighth depth; gain = ReAcq minus standard training at one-eighth depth)')
@@ -174,9 +176,9 @@ N['liver_module1_start_higher_views'] = dict(value={a: [v for v, j in V.items() 
                                                     for a in NONLIN}, where='Supplementary S11 (CNN, MLP: none)')
 N['real_full_vs_self_training'] = dict(value=wins([(rv(t, a, 'm12'), rv(t, a, 'self_training')) for t in TT for a in ('mlp', 'vit')]),
                                        where='Section 3.6, Supplementary S12 (ReAcq higher than self-training)')
-sd = {t: {a: [rv(t, a, 'self_training')[j] - rv(t, a, 'm1')[j] for j in V2.values()] for a in ('mlp', 'vit')} for t in TT}
+sd = {t: {a: [dif(rv(t, a, 'self_training')[j], rv(t, a, 'm1')[j]) for j in V2.values()] for a in ('mlp', 'vit')} for t in TT}
 fl = [x for t in sd for a in sd[t] for x in sd[t][a]]
-N['real_self_training_vs_module1'] = dict(value={t: {a: [r1(x) for x in sd[t][a]] for a in sd[t]} for t in sd}, lower=f'{sum(x < 0 for x in fl)}/{len(fl)}',
+N['real_self_training_vs_module1'] = dict(value={t: {a: [r1(x) for x in sd[t][a]] for a in sd[t]} for t in sd}, lower=f"{sum(rv(t, a, 'self_training')[j] < rv(t, a, 'm1')[j] for t in TT for a in ('mlp', 'vit') for j in V2.values())}/{len(fl)}",
                                           largest_gain=r1(max(fl)),
                                           where='Section 3.6, Supplementary S12 (self-training minus the ReAcq-Rand model it starts from, macro F1; observed and one-eighth depth)')
 comp = {}
@@ -190,8 +192,10 @@ comp['capture_over_depth_only'] = wins(pairs)
 N['module2_components'] = dict(value=comp, where='Supplementary S12 (full method higher than the variant; liver, PBMC, Andrews cells and nuclei; MLP, ViT; observed and one-eighth depth)')
 
 BT = json.loads((ROOT / 'results/analysis_bootstrap.json').read_text())
+_bc = {'standard': 'plain', 'dropout': 'drop'}
+_bd = lambda t, c, v: dif(mean5(t, 'full', v), mean5(t, _bc[c], v) if c in _bc else B[t][c]['f1'][V[v]])      # as printed in Table S9
 N['bootstrap_ci'] = dict(value={c: dict(above_0=sum(r[c][v]['lo'] > 0 for r in BT['tasks'].values() for v in V2),
-                                        largest_other_difference=r1(max([abs(r[c][v]['diff']) for r in BT['tasks'].values() for v in V2 if r[c][v]['lo'] <= 0], default=0.0)),
+                                        largest_other_difference=max([abs(_bd(tk, c, v)) for tk, r in BT['tasks'].items() for v in V2 if r[c][v]['lo'] <= 0], default=0.0),
                                         n=len(V2) * len(BT['tasks'])) for c in ('standard', 'dropout', 'scnym', 'singler', 'celltypist')},
                          where='Section 3.3, Supplementary S8, Table S9 (task x depth intervals of ReAcq minus method entirely above 0; largest absolute difference, in percentage points, among the others)')
 SY = json.loads((ROOT / 'results/scnym_check.json').read_text())
@@ -203,7 +207,7 @@ N['scnym_check'] = dict(value={f'{q}/{v}': dict({c: r1(_sc(q, v, c)) for c in _c
                                                                         for q in _qs)) for v in V2},
                         where='Supplementary S2 (macro F1, seed 17; query/depth)')
 # ---- Section 3.6: start of ReAcq-Match per model under real shifts
-N['real_start_by_model'] = dict(value={a: {t: [r1(rv(t, a, 'm12')[j] - rv(t, a, 'plain_base')[j]) for j in V2.values()]
+N['real_start_by_model'] = dict(value={a: {t: [dif(rv(t, a, 'm12')[j], rv(t, a, 'plain_base')[j]) for j in V2.values()]
                                            for t in TT if rv(t, a, 'm12') and rv(t, a, 'plain_base')} for a in ('mlp', 'vit')},
                                 where='Section 3.6 (ViT, liver nuclei), Supplementary S12 (ReAcq-Rand start minus standard start, macro F1)')
 
@@ -222,7 +226,7 @@ N['S13_linear_analysis'] = dict(value=dict(
     spearman_change_vs_F=r2(mean('spearman_noise_vs_F')), spearman_change_vs_weight_ratio=r2(mean('spearman_noise_vs_shrink')),
     penalty_exact=[r1(mean('penalty_exact_standard')), r1(mean('penalty_exact_module1'))],
     ), where='Supplementary S13')
-_lr = {t: [f1(t, 'linear', 'm1', v) - f1(t, 'linear', 'plain', v) for v in V] for t in T}; _lt = ('liver', 'cells', 'nuclei')
+_lr = {t: [dif(f1(t, 'linear', 'm1', v), f1(t, 'linear', 'plain', v)) for v in V] for t in T}; _lt = ('liver', 'cells', 'nuclei')
 N['S13_reacq_rand_minus_standard_linear'] = dict(value={t: [r1(x) for x in y] for t, y in _lr.items()},
     three_liver_tasks=[r1(max(max(_lr[t]) for t in _lt)), r1(min(min(_lr[t]) for t in _lt))],
     other_three_tasks=[r1(min(min(_lr[t]) for t in T if t not in _lt)), r1(max(max(_lr[t]) for t in T if t not in _lt))],
@@ -248,21 +252,21 @@ def mval(t, c, v):
     return B[t][c]['f1'][V[v]] if c in ('singler', 'celltypist', 'scnym') else mean5(t, c, v)
 tab2 = {v: {t: {c: r1(mval(t, c, v)) for c in MC} for t in T} for v in ('obs', '1/8')}
 means6 = {v: {c: r1(np.mean([mval(t, c, v) for t in T])) for c in MC} for v in ('obs', '1/8')}
-gains = {v: {t: r1(mval(t, 'full', v) - mval(t, 'plain', v)) for t in T} for v in ('obs', '1/8')}
+gains = {v: {t: dif(mval(t, 'full', v), mval(t, 'plain', v)) for t in T} for v in ('obs', '1/8')}
 best = {v: {t: [c for c in MC if round(mval(t, c, v), 1) == max(round(mval(t, x, v), 1) for x in MC)] for t in T}
         for v in ('obs', '1/8')}
 N['table3_macro_f1'] = dict(value=tab2, six_task_mean=means6, gain_over_standard=gains,
                         gain_range={v: [min(g.values()), max(g.values())] for v, g in gains.items()},
-                        six_task_mean_gain={v: r1(np.mean([mval(t, 'full', v) - mval(t, 'plain', v) for t in T])) for v in ('obs', '1/8')},
+                        six_task_mean_gain={v: dif(np.mean([mval(t, 'full', v) for t in T]), np.mean([mval(t, 'plain', v) for t in T])) for v in ('obs', '1/8')},
                         best_per_task=best, where='Section 3.3, Discussion, Table 3 (macro F1, %)')
 
 # ---- Section 3.3: methods ahead of ReAcq at observed depth
 def gval(t, c, gs, v):
     f = lambda q: np.mean([q[g][V[v]] for g in gs])
     return float(f(B[t][c]['per_group']) if c in ('singler', 'celltypist', 'scnym') else np.mean([f(cfg(t, a, c)['per_group']) for a in A]))
-_lead = {t: {c: r1(mval(t, c, 'obs') - mval(t, 'full', 'obs')) for c in MC if mval(t, c, 'obs') > mval(t, 'full', 'obs')} for t in T}
+_lead = {t: {c: dif(mval(t, c, 'obs'), mval(t, 'full', 'obs')) for c in MC if mval(t, c, 'obs') > mval(t, 'full', 'obs')} for t in T}
 _nl = {a: [np.mean([T[t][a]['plain']['f1'][j] for t in T]) for j in V.values()] for a in NONLIN}
-_mg = {v: [T[t]['mlp']['m12']['f1'][j] - T[t]['mlp']['plain']['f1'][j] for t in T] for v, j in V.items()}
+_mg = {v: [dif(T[t]['mlp']['m12']['f1'][j], T[t]['mlp']['plain']['f1'][j]) for t in T] for v, j in V.items()}
 N['mlp_gain_over_standard'] = dict(value={v: [r1(min(g)), r1(max(g))] for v, g in _mg.items()}, positive=f"{sum(x > 0 for g in _mg.values() for x in g)}/24",
                                    strongest_non_linear_at_every_depth=all(max(NONLIN, key=lambda a: _nl[a][i]) == 'mlp' for i in range(len(V))),
                                    where='Section 3.3 (macro F1 of the MLP over the six tasks, smallest and largest gain per depth, printed in Fig. 4; its rank among the non-linear models under standard training)')
@@ -273,7 +277,7 @@ N['mean_gain_1_8_by_selection'] = dict(value=dict(four_tasks_not_used=r1(np.mean
 N['ahead_of_reacq_observed_depth'] = dict(value={t: x for t, x in _lead.items() if x}, where='Section 3.3 (macro F1, percentage points)')
 
 # ---- Discussion: confident cells, cell types in the gene capture estimate and gain of every PBMC query at one-eighth depth
-N['pbmc_confident_cells_and_gain_1_8'] = dict(value={g: dict(confident_percent=r1(100 * m['8']['confident']), cell_types=m['8']['classes_capture'], gain=r1(gval('pbmc', 'full', [g], '1/8') - gval('pbmc', 'plain', [g], '1/8'))) for g, m in MM['pbmc'].items()},
+N['pbmc_confident_cells_and_gain_1_8'] = dict(value={g: dict(confident_percent=r1(100 * m['8']['confident']), cell_types=m['8']['classes_capture'], gain=dif(gval('pbmc', 'full', [g], '1/8'), gval('pbmc', 'plain', [g], '1/8'))) for g, m in MM['pbmc'].items()},
                                              where='Discussion, Tables S2 and S8')
 
 # ---- Table 2 (main text): four metrics of every method, mean over the six tasks, with the bootstrap interval of macro F1
@@ -290,11 +294,11 @@ N['table2_four_metrics'] = dict(
     where='Table 2, Abstract, Section 3.3, Discussion (observed and one-eighth depth), Supplementary S6 (highest method at the other two depths)')
 _ahead = lambda v, n: {c: r1(x - six_all[v][n]['full']) for c, x in six_all[v][n].items() if x > six_all[v][n]['full']}
 _rd = json.loads((ROOT / 'results/analysis_bootstrap.json').read_text())['six_task_mean']['reacq_minus']['dropout']
-N['six_task_mean_reacq_minus_dropout_interval'] = dict(value={v: [r1(_rd[v]['value']), r1(_rd[v]['lo']), r1(_rd[v]['hi'])] for v in ('obs', '1/8')},
+N['six_task_mean_reacq_minus_dropout_interval'] = dict(value={v: [dif(six_all[v]['macro_f1']['full'], six_all[v]['macro_f1']['drop']), r1(_rd[v]['lo']), r1(_rd[v]['hi'])] for v in ('obs', '1/8')},
                                                         where='Section 3.3 (macro F1: difference, lower and upper limit)')
 N['methods_above_reacq_six_task_mean'] = dict(value={v: {n: _ahead(v, n) for n in METRICS if _ahead(v, n)} for v in V},
                                               where='Abstract, Section 3.3 (none at observed and one-eighth depth), Supplementary S6 (percentage points between the highest value and ReAcq)')
-N['six_task_mean_loss_obs_to_1_8'] = dict(value={c: r1(six_all['obs']['macro_f1'][c] - six_all['1/8']['macro_f1'][c]) for c in ('plain', 'full')},
+N['six_task_mean_loss_obs_to_1_8'] = dict(value={c: dif(six_all['obs']['macro_f1'][c], six_all['1/8']['macro_f1'][c]) for c in ('plain', 'full')},
                                           where='Abstract, Section 3.3, Discussion (macro F1 at observed minus one-eighth depth: standard training, ReAcq)')
 
 # ---- ablation: (a) Fig. 7 and Table S12, (b) Table 4
@@ -337,9 +341,9 @@ N['capture_genes'] = dict(value=dict(
     where='Abstract and Highlights (depletion of ribosomal protein transcripts), Sections 1 and 3.5, Discussion, Fig. 6F, Supplementary S10 (log gene capture: natural log, centered on the median gene)')
 N['six_task_mean_reacq_vs_dropout'] = dict(value={v: dict(reacq=r1(np.mean([mean5(t, 'full', v) for t in T])),
                                                           dropout=r1(np.mean([mean5(t, 'drop', v) for t in T])),
-                                                          difference=r1(np.mean([mean5(t, 'full', v) - mean5(t, 'drop', v) for t in T])))
+                                                          difference=dif(np.mean([mean5(t, 'full', v) for t in T]), np.mean([mean5(t, 'drop', v) for t in T])))
                                                     for v in V}, where='Section 3.3, Discussion (advantage over random gene dropout), Supplementary S6 (one-quarter and 1,000-count depth); macro F1, mean over the six tasks of the five-model means')
-lg = {a: f1('lung', a, 'full', '1/8') - f1('lung', a, 'plain', '1/8') for a in A}
+lg = {a: dif(f1('lung', a, 'full', '1/8'), f1('lung', a, 'plain', '1/8')) for a in A}
 N['lung_gain_range_1_8'] = dict(value=dict(gain=[r1(min(lg.values())), r1(max(lg.values()))],
                                            reacq=[r1(min(f1('lung', a, 'full', '1/8') for a in A)), r1(max(f1('lung', a, 'full', '1/8') for a in A))]),
                                 where='Section 3.4 (ReAcq minus standard training per model type at one-eighth depth; ReAcq range)')
@@ -350,10 +354,10 @@ N['nuclei_recall_gain_range'] = dict(value=[r1(min(r - s for s, r in _rg.values(
                                      where='Section 3.5 (recall at one-eighth depth, five-model mean; cholangiocytes, stellate cells, macrophages, T cells)')
 
 # ---- Abstract: every number and comparison of its Results paragraph
-gain8 = {t: mval(t, 'full', '1/8') - mval(t, 'plain', '1/8') for t in T}
+gain8 = {t: dif(mval(t, 'full', '1/8'), mval(t, 'plain', '1/8')) for t in T}
 N['abstract'] = dict(value=dict(
     six_task_mean_macro_f1={v: {k: r1(six_all[v]['macro_f1'][c]) for k, c in (('standard', 'plain'), ('reacq', 'full'))} for v in V2},
-    loss_obs_to_1_8={k: r1(six_all['obs']['macro_f1'][c] - six_all['1/8']['macro_f1'][c]) for k, c in (('standard', 'plain'), ('reacq', 'full'))},
+    loss_obs_to_1_8={k: dif(six_all['obs']['macro_f1'][c], six_all['1/8']['macro_f1'][c]) for k, c in (('standard', 'plain'), ('reacq', 'full'))},
     reacq_highest_six_task_mean={v: {n: max(x, key=x.get) == 'full' for n, x in six_all[v].items()} for v in V2},
     tasks_improved_over_standard={v: f"{sum(mval(t, 'full', v) > mval(t, 'plain', v) for t in T)}/{len(T)}" for v in V2},
     largest_gain_1_8=dict(task=max(gain8, key=gain8.get), percentage_points=r1(max(gain8.values()))),

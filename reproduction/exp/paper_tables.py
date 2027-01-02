@@ -6,7 +6,8 @@ Supplement (Table S<n> in order of appearance): tableS_datasets (S1), tableS_est
 tableS_liver / tableS_platforms / tableS_lung (S4-S6, four metrics), tableS_every (S7), tableS_cohort (S8),
 tableS_bootstrap (S9), tableS_donors (S10), tableS_capture (S11), tableS_components (S12), tableS_realvar (S13),
 tableS_linear (S14).
-All values are stored unrounded in the JSON files and rounded here, once, when printed.
+All values are stored unrounded in the JSON files and rounded here, once, when printed. A printed difference is the difference of the
+printed values (function gain).
 The five main-text tables are laid out to fit the text width of the elsarticle preprint (384 pt). They need
 \usepackage{array,tabularx} and graphicx (\rotatebox, \resizebox) in the preamble, and the column types defined in
 manuscript.tex: \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}} and
@@ -406,7 +407,12 @@ def tableS_bootstrap():
     comps = [('standard', 'Standard training'), ('dropout', 'Random gene dropout'), ('scnym', 'scNym'),
              ('singler', 'SingleR'), ('celltypist', 'CellTypist')]
     V = [('obs', 'Observed depth'), ('1/8', 'One-eighth depth')]
-    cell = lambda x: f"{x['diff']:+.1f} [{x['lo']:.1f}, {x['hi']:.1f}]".replace('-', '$-$')
+    key, view = {'standard': 'plain', 'dropout': 'drop'}, {'obs': 0, '1/8': 2}
+
+    def cell(t, c, v):                                           # difference of the values printed in Table 3, with the interval
+        x = BT['tasks'][t][c][v]; a, b = mean5(t, 'm12', 'f1', view[v]), mean5(t, key.get(c, c), 'f1', view[v])
+        assert abs(a - b - x['diff']) < 1e-6                     # both files hold the same difference
+        return f"{gain(a, b)} [{x['lo']:.1f}, {x['hi']:.1f}]".replace('-', '$-$')
     lines = [r'\begin{table}[H]', r'\centering',
              r'\caption{Difference in macro F1 (percentage points) between ReAcq and each comparison method, with 95\% bootstrap intervals.}',
              r'\label{tab:S-bootstrap}', r'\footnotesize',
@@ -416,8 +422,7 @@ def tableS_bootstrap():
         if ti:
             lines.append(r'\midrule')
         for i, (c, cn) in enumerate(comps):
-            r = BT['tasks'][t][c]
-            lines.append(f"{SHORT[t] if i == 0 else ''} & {cn} & " + ' & '.join(cell(r[v]) for v, _ in V) + r' \\')
+            lines.append(f"{SHORT[t] if i == 0 else ''} & {cn} & " + ' & '.join(cell(t, c, v) for v, _ in V) + r' \\')
     lines += [r'\bottomrule', r'\end{tabular}', r'\end{table}']
     (OUT / 'tableS_bootstrap.tex').write_text('\n'.join(lines) + '\n')
 
@@ -472,6 +477,11 @@ MAIN_HEAD = {'drop': r'\begin{tabular}[b]{@{}c@{}}Random gene\\dropout\end{tabul
              'plain': r'\begin{tabular}[b]{@{}c@{}}Standard\\training\end{tabular}'}
 
 
+def gain(x, y):
+    """Difference of two values as printed (one decimal), with its sign."""
+    return f"{float(f'{x:.1f}') - float(f'{y:.1f}'):+.1f}"
+
+
 def rank_marks(vals):
     """bold for the highest, underline for the second highest value of a row (compared as printed, one decimal)."""
     r = {c: round(v, 1) for c, v in vals.items()}
@@ -505,7 +515,7 @@ def table_metrics():
             b = BT[key.get(c, c)][view]
             assert abs(b['value'] - v['f1'][c]) < 1e-6          # both files hold the same means
             lines.append(f"{name} & " + ' & '.join(s[m][c] for m in v) + f" [{b['lo']:.1f}, {b['hi']:.1f}]" + r' \\')
-        lines += [r'\cmidrule(lr){1-5}', r'$\Delta$ & ' + ' & '.join(f"{x['m12'] - x['plain']:+.1f}" for x in v.values()) + r' \\']
+        lines += [r'\cmidrule(lr){1-5}', r'$\Delta$ & ' + ' & '.join(gain(x['m12'], x['plain']) for x in v.values()) + r' \\']
     lines += [r'\bottomrule', r'\end{tabular}']
     lines += [r'\end{table}']
     (OUT / 'table_metrics.tex').write_text('\n'.join(lines) + '\n')
@@ -529,11 +539,11 @@ def table_main():
             for c in v:
                 allv[c].append(v[c])
             m = rank_marks(v)
-            lines.append(tname + ' & ' + ' & '.join(m[c] for c, _ in MAIN_COLS) + f" & {v['m12'] - v['plain']:+.1f}" + r' \\')
+            lines.append(tname + ' & ' + ' & '.join(m[c] for c, _ in MAIN_COLS) + f" & {gain(v['m12'], v['plain'])}" + r' \\')
         mv = {c: float(np.mean(x)) for c, x in allv.items()}
         m = rank_marks(mv)
         lines += [r'\cmidrule(lr){1-8}', 'Mean of six tasks & ' + ' & '.join(m[c] for c, _ in MAIN_COLS) +
-                  f" & {mv['m12'] - mv['plain']:+.1f}" + r' \\']
+                  f" & {gain(mv['m12'], mv['plain'])}" + r' \\']
     lines += [r'\bottomrule', r'\end{tabular}}']
     lines += [r'\end{table}']
     (OUT / 'table_main.tex').write_text('\n'.join(lines) + '\n')

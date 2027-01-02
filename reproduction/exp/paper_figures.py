@@ -157,6 +157,8 @@ def fig3():
 def fig4():
     cmap = LinearSegmentedColormap.from_list('gain', ['#e58a80', '#f4f4f4', '#9fcbe3', '#3f8fc4', '#1f5fa0'])
     M = np.array([[[f1(t, a, 'm12')[k] - f1(t, a, 'plain')[k] for a in ARCH] for t, _ in TASKS6] for k in range(4)])
+    pr = lambda x: float(f'{x:.1f}')                                  # value as printed in Table S7; the printed gains are differences of these
+    G = np.array([[[pr(f1(t, a, 'm12')[k]) - pr(f1(t, a, 'plain')[k]) for a in ARCH] for t, _ in TASKS6] for k in range(4)])
     lo, hi = -5, 35
     assert lo < M.min() and M.max() < hi
     cmap = LinearSegmentedColormap.from_list('gain', [(0, '#e58a80'), (0.5, '#f5f5f5'), (0.68, '#b5d6e8'), (0.86, '#4f9bcb'), (1, '#1f5fa0')])
@@ -168,7 +170,7 @@ def fig4():
         pos[DEPTH4[k]] = f'{int((M[k] > 0).sum())}/{M[k].size}'
         for i in range(6):
             for j in range(5):
-                s = f'{round(M[k, i, j], 1) + 0.0:.1f}'.replace('-', '−')      # + 0.0: no minus sign before 0.0
+                g = G[k, i, j]; s = f'{round(g, 1) + 0.0:.1f}'.replace('-', '−')      # + 0.0: no minus sign before 0.0
                 ax.text(j, i, s, ha='center', va='center', fontsize=9, color='white' if M[k, i, j] > 21 else 'black')
         ax.set_xticks(range(5)); ax.set_xticklabels([AWRAP[a] for a in ARCH]); ax.set_yticks(range(6)); ax.set_yticklabels([n for _, n in TASKS6])
         ax.set_xticks(np.arange(-0.5, 5), minor=True); ax.set_yticks(np.arange(-0.5, 6), minor=True)
