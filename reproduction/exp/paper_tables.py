@@ -423,13 +423,15 @@ def tableS_bootstrap():
 
 
 # ---------------------------------------------------------------------------------------------------- main-text tables
-TASK_ROWS = {'liver': ('Liver cohorts', 'Cohort', 'MacParland atlas', 'Eight external cohorts (one single-nucleus)'),
-             'pancreas': ('Pancreas', 'Technology', 'Two of Baron, Segerstolpe, Lawlor', 'Held-out dataset (three in turn)'),
-             'pbmc': ('PBMC', 'Technology', '10x Chromium', 'Drop-seq, inDrops, Seq-Well, CEL-Seq2, Smart-seq2'),
-             'cells': ('Liver whole cells', 'Cohort', 'MacParland atlas', 'Andrews whole cells'),
-             'nuclei': ('Liver nuclei', 'Cohort and cell versus nucleus', 'MacParland atlas',
-                        'Andrews nuclei'),
-             'lung': ('Lung', 'Cohort', 'Other ten HLCA studies', 'Held-out study (five in turn)')}
+# Table 1: the tasks grouped by the measurement shift they test, one row per task (name, reference, queries)
+TASK_SHIFTS = [('Cohort shift', ['liver', 'cells', 'lung']), ('Technology shift', ['pancreas', 'pbmc']),
+               ('Cohort and cell-versus-nucleus shift', ['nuclei'])]
+TASK_ROWS = {'liver': ('Liver cohorts', 'MacParland atlas', 'Eight external cohorts'),
+             'cells': ('Liver whole cells', 'MacParland atlas', 'Andrews whole cells'),
+             'lung': ('Lung', 'Other ten studies', 'Each of five studies'),
+             'pancreas': ('Pancreas', 'Other two datasets', 'Each of three datasets'),
+             'pbmc': ('PBMC', '10x Chromium', 'Five other technologies'),
+             'nuclei': ('Liver nuclei', 'MacParland atlas', 'Andrews nuclei')}
 TASK_GROUPS = {'liver': ['Edinburgh', 'Narmada', 'Watson', 'Guilliams', 'Thomann', 'AdultT0', 'AdultT1', 'Child'],
                'pancreas': ['Baron', 'Segerstolpe', 'Lawlor'], 'pbmc': ['DropSeq', 'inDrops', 'SeqWell', 'CELSeq2', 'SmartSeq2'],
                'cells': ['AndrewsCell'], 'nuclei': ['AndrewsNucleus'],
@@ -448,17 +450,16 @@ def table_data():
              r'\caption{The six annotation tasks. Scored cells: query cells whose cell type is present in the reference. '
              r'Ranges: the reference depends on the held-out data.}',
              r'\label{tab:data}', r'\footnotesize', r'\setlength{\tabcolsep}{3pt}',
-             r'\begin{tabularx}{\textwidth}{@{}L{2.6cm}L{1.75cm}L{2.2cm}Yrr@{}}', r'\toprule',
-             r'Task & Shift & Reference & Queries & '
-             r'\begin{tabular}[t]{@{}r@{}}Reference\\cells\end{tabular} & \begin{tabular}[t]{@{}r@{}}Scored\\cells\end{tabular} \\',
-             r'\midrule']
-    for t, _ in TASKS:
-        name, shift, tr, ev = TASK_ROWS[t]
-        if t != TASKS[0][0]:
-            lines.append(r'\addlinespace[2pt]')
-        scored = sum(DS[g]['cells'] for g in TASK_GROUPS[t])
-        lines.append(f'{name} & {shift} & {tr} & {ev} & {train[t]} & {scored:,} \\\\')
-    lines += [r'\bottomrule', r'\end{tabularx}']
+             r'\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllrr@{}}', r'\toprule',
+             r'Task & Reference & Queries & '
+             r'\begin{tabular}[b]{@{}r@{}}Reference\\cells\end{tabular} & \begin{tabular}[b]{@{}r@{}}Scored\\cells\end{tabular} \\']
+    for shift, tasks in TASK_SHIFTS:
+        lines += [r'\midrule', rf'\multicolumn{{5}}{{@{{}}l}}{{\textit{{{shift}}}}} \\']
+        for t in tasks:
+            name, tr, ev = TASK_ROWS[t]
+            scored = sum(DS[g]['cells'] for g in TASK_GROUPS[t])
+            lines.append(f'{name} & {tr} & {ev} & {train[t]} & {scored:,} \\\\')
+    lines += [r'\bottomrule', r'\end{tabular*}']
     lines += [r'\end{table}']
     (OUT / 'table_data.tex').write_text('\n'.join(lines) + '\n')
 
