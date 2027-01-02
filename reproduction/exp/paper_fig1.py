@@ -191,38 +191,43 @@ def fig1():
 
 # ====================================================================================== Fig. 2: ReAcq framework
 def fig2():
-    W, H = 190, 112
+    W, H = 190, 126
     fig, ax = new(W, H)
     FL, T, TH = 9.4, r'$\boldsymbol{\theta}$', r'$\hat{\boldsymbol{\theta}}$'
-    YR, YM = 80, 30                                                       # center lines of ReAcq-Rand and ReAcq-Match
-    ax.text(2, 104, 'ReAcq-Rand', fontsize=12, fontweight='bold', va='center'); ax.text(2, 52, 'ReAcq-Match', fontsize=12, fontweight='bold', va='center')
+    YR, YM = 94, 30                                                       # center lines of ReAcq-Rand and ReAcq-Match
+    ax.text(2, 118, 'ReAcq-Rand', fontsize=12, fontweight='bold', va='center'); ax.text(2, 52, 'ReAcq-Match', fontsize=12, fontweight='bold', va='center')
     # AcqSim, shared by ReAcq-Rand and ReAcq-Match
-    ax.add_patch(Rectangle((71, 11), 27, 76, fc=SIM, ec=INK, lw=1.0)); ax.text(84.5, 58, 'AcqSim', ha='center', va='center', fontsize=13, fontweight='bold')
+    ax.add_patch(Rectangle((71, 11), 27, 90, fc=SIM, ec=INK, lw=1.0)); ax.text(84.5, 65, 'AcqSim', ha='center', va='center', fontsize=13, fontweight='bold')
     for i, s in enumerate(('depth', 'gene capture', 'ambient RNA')):
-        ax.text(84.5, 50.5 - i * 5, s, ha='center', va='center', fontsize=FL)
+        ax.text(84.5, 57.5 - i * 5, s, ha='center', va='center', fontsize=FL)
     # ReAcq-Rand: original and re-acquired reference cells train the classifier
     box(ax, 2, YR - 6.5, 24, 13, 'Labeled\nreference', fs=9.6); arrow(ax, (26, YR), (31.4, YR)); grid(ax, 32, YR - 7, 4, 4, 3.5, BLUE, 21)
     arrow(ax, (46, YR), (70.4, YR)); ax.text(60.5, YR - 1.4, 'random ' + T, ha='center', va='top', fontsize=FL + .6)
-    arrow(ax, (50, YR), (50, 94), (112.4, 94)); grid(ax, 113, 87.5, 4, 4, 3.2, BLUE, 21); ax.text(119.4, 101.6, 'original', ha='center', va='bottom', fontsize=FL)
-    arrow(ax, (98, 70), (112.4, 70)); grid(ax, 113, 63.6, 4, 4, 3.2, WARM, 22); ax.text(119.4, 77.6, 're-acquired', ha='center', va='bottom', fontsize=FL)
-    network(ax, 148, 82, 19, 21, ('#f6c0bd', '#fbe3a4', '#bfe0bd')); ax.text(148, 67.4, 'Classifier $h$', ha='center', va='center', fontsize=10, fontweight='bold')
-    arrow(ax, (126.6, 93), (136, 86.5)); arrow(ax, (126.6, 71), (136, 77.5))
-    strip(ax, 167, 87.4, 3.3, BLUE[:5]); strip(ax, 167, 73.3, 3.3, WARM[:5]); arrow(ax, (159.6, 84), (166.4, 88.6)); arrow(ax, (159.6, 80), (166.4, 75.4))
-    ax.plot([184, 187, 187, 184], [89, 89, 75, 75], color=INK, lw=1.1); arrow(ax, (187, 82), (189, 82), (189, 106), (148, 106), (148, 95))
-    ax.text(170, 104.6, r'$\mathcal{L}_{\mathrm{Rand}}$', ha='center', va='top', fontsize=11.5)
-    # ReAcq-Match: parameters estimated from the query; reference cells re-acquired under them adapt a copy of the classifier
+    arrow(ax, (50, YR), (50, 108), (112.4, 108)); grid(ax, 113, 101.5, 4, 4, 3.2, BLUE, 21); ax.text(119.4, 115.6, 'original', ha='center', va='bottom', fontsize=FL)
+    arrow(ax, (98, 84), (112.4, 84)); grid(ax, 113, 77.6, 4, 4, 3.2, WARM, 22); ax.text(119.4, 91.6, 're-acquired', ha='center', va='bottom', fontsize=FL)
+    network(ax, 148, 96, 19, 21, ('#f6c0bd', '#fbe3a4', '#bfe0bd')); ax.text(148, 81.4, 'Classifier $h$', ha='center', va='center', fontsize=10, fontweight='bold')
+    arrow(ax, (126.6, 107), (136, 100.5)); arrow(ax, (126.6, 85), (136, 91.5))
+    strip(ax, 167, 101.4, 3.3, BLUE[:5]); strip(ax, 167, 87.3, 3.3, WARM[:5]); arrow(ax, (159.6, 98), (166.4, 102.6)); arrow(ax, (159.6, 94), (166.4, 89.4))
+    ax.plot([184, 187, 187, 184], [103, 103, 89, 89], color=INK, lw=1.1); arrow(ax, (187, 96), (189, 96), (189, 120), (148, 120), (148, 109))
+    ax.text(170, 118.6, r'$\mathcal{L}_{\mathrm{Rand}}$', ha='center', va='top', fontsize=11.5)
+    # ReAcq-Match: the original reference cells, the reference cells re-acquired under the parameters estimated from the query and
+    # the query cells re-acquired under random parameters adapt a copy of the classifier
     box(ax, 2, YM - 6.5, 24, 13, 'Unlabeled\nquery', fs=9.6); arrow(ax, (26, YM), (31.4, YM)); grid(ax, 32, YM - 7, 4, 4, 3.5, TEAL, 23)
-    ax.plot([46, 50], [YM, YM], color=INK, lw=1.1); arrow(ax, (50, YM), (50, 38.5), (70.4, 38.5)); arrow(ax, (50, YM), (50, 18), (70.4, 18))
-    ax.text(60.8, 40, 'estimated ' + TH, ha='center', va='bottom', fontsize=FL + .6); ax.text(60.8, 16.6, 'query cells', ha='center', va='top', fontsize=FL)
-    arrow(ax, (98, 41), (112.4, 41)); grid(ax, 113, 33.6, 4, 4, 3.2, WARM, 24, stack=2); ax.text(120.6, 50.2, 'reference under ' + TH, ha='center', va='bottom', fontsize=FL)
+    ax.plot([46, 50], [YM, YM], color=INK, lw=1.1); arrow(ax, (50, YM), (50, 40), (70.4, 40)); arrow(ax, (50, YM), (50, 18), (70.4, 18))
+    ax.text(60.8, 41.5, 'estimated ' + TH, ha='center', va='bottom', fontsize=FL + .6)
+    ax.text(60.8, 19.4, 'query cells', ha='center', va='bottom', fontsize=FL); ax.text(60.5, 16.6, 'random ' + T, ha='center', va='top', fontsize=FL + .6)
+    XB, R = 105, 1.5                                                      # branch of the original view; it passes over the arrow at y = 84
+    ax.add_patch(Circle((XB, 108), .75, fc=INK, ec='none')); ax.plot([XB, XB], [108, 84 + R], color=INK, lw=1.1)
+    a = np.linspace(np.pi / 2, -np.pi / 2, 30); ax.plot(XB + R * np.cos(a), 84 + R * np.sin(a), color=INK, lw=1.1)
+    arrow(ax, (XB, 84 - R), (XB, 62.4), (112.4, 62.4)); grid(ax, 113, 56, 4, 4, 3.2, BLUE, 21); ax.text(119.4, 69.9, 'original', ha='center', va='bottom', fontsize=FL)
+    arrow(ax, (98, 40), (112.4, 40)); grid(ax, 113, 32.6, 4, 4, 3.2, WARM, 24, stack=2); ax.text(120.6, 48.6, 'reference under ' + TH, ha='center', va='bottom', fontsize=FL)
     arrow(ax, (98, 18), (112.4, 18)); grid(ax, 113, 11.6, 4, 4, 3.2, TEAL[:3], 25); ax.text(119.4, 10, 'query with pseudo-labels', ha='center', va='top', fontsize=FL)
-    network(ax, 148, 32, 19, 21, ('white', 'white', 'white')); ax.text(148, 17.6, 'Copy of $h$', ha='center', va='center', fontsize=10, fontweight='bold')
-    arrow(ax, (129.6, 39), (136, 36)); arrow(ax, (126.6, 20), (136, 27.5))
-    strip(ax, 167, 30.2, 3.3, [TYPES[0], TYPES[1], TYPES[2], TYPES[1], TYPES[3]]); ax.text(175.2, 35, 'cell types', ha='center', va='bottom', fontsize=FL); arrow(ax, (159.6, 32), (166.4, 32))
-    arrow(ax, (183.5, 32), (189, 32), (189, 4), (148, 4), (148, 14.6)); ax.text(170, 5.2, r'$\mathcal{L}_{\mathrm{Match}}$', ha='center', va='bottom', fontsize=11.5)
-    arrow(ax, (148, 64), (148, 45), ls=(0, (3, 2))); ax.text(149.6, 55, 'initialize', ha='left', va='center', fontsize=FL)
+    network(ax, 148, 34, 19, 21, ('white', 'white', 'white')); ax.text(148, 19.6, 'Copy of $h$', ha='center', va='center', fontsize=10, fontweight='bold')
+    arrow(ax, (126.6, 62.4), (138.5, 62.4), (138.5, 44.6)); arrow(ax, (129.6, 38.5), (136, 36.5)); arrow(ax, (126.6, 20), (136, 28.5))
+    strip(ax, 167, 32.2, 3.3, [TYPES[0], TYPES[1], TYPES[2], TYPES[1], TYPES[3]]); ax.text(175.2, 37, 'cell types', ha='center', va='bottom', fontsize=FL); arrow(ax, (159.6, 34), (166.4, 34))
+    arrow(ax, (183.5, 34), (189, 34), (189, 4), (148, 4), (148, 16.6)); ax.text(170, 5.2, r'$\mathcal{L}_{\mathrm{Match}}$', ha='center', va='bottom', fontsize=11.5)
+    arrow(ax, (148, 78), (148, 47), ls=(0, (3, 2))); ax.text(149.6, 62.5, 'initialize', ha='left', va='center', fontsize=FL)
     save(fig, 'fig2')
-
 
 if __name__ == '__main__':
     fig1(); fig2()
